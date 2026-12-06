@@ -48,8 +48,8 @@ Podle zadání diplomové práce na Katedře statistiky a pravděpodobnosti FIS 
   Testování hlavních efektů a interakcí ($\text{Tokenizace} \times \text{Data}$, $\text{Tokenizace} \times \text{Model}$) s výpočtem $\eta^2$ a marginálních průměrů.
 - **Model 4: Zobecněný lineární model pro gramatiku (GLMM):**
   Logistická regrese $\text{logit}(P(Y=1)) \sim \text{Tokenizace} + \ln(N) + \text{Pravidlo} + u_{\text{seed}}$ nad 5 811 položkami testu. Odhaduje poměry šancí (OR) a hierarchii obtížnosti gramatických jevů.
-- **R replikační skript:**
-  `experiments/scripts/analysis_models.R` pro přímé spuštění v prostředí R (`lme4`, `emmeans`, `car`, `ggplot2`).
+- **Automatizovaná statistická pipeline:**
+  `experiments/scripts/analyze_results.py` (CLI příkaz `slm-analyze`) vyhodnocuje všechny 4 statistické modely (`statsmodels`, `scipy`) a generuje grafy i reporty. Plán pro doplňkovou neparametrickou analýzu v R (`4ST508`) je v [`docs/metodika/neparametricke_metody_4ST508.md`](docs/metodika/neparametricke_metody_4ST508.md).
 
 ---
 
@@ -61,7 +61,19 @@ DP_SLM/
 ├── README.md                   # Kompletní průvodce a dokumentace projektu
 ├── pyproject.toml              # Moderní Python build & package definice
 │
-├── data/                       # IGNOROVAT V GITU! (pouze .gitkeep)
+├── docs/                       # Interní dokumentace projektu (zadání, varianty DP, metodika, prezentace)
+│   ├── zadani/                 # Schválené zadání InSIS, akademická a manažerská specifikace 3 variant
+│   ├── metodika/               # Škálovací zákony, gramatika toki pona, oponentní kritika, Mamba-3, 4ST508
+│   └── prezentace/             # Poznámky řečníka a struktura seminárních prezentací
+│
+├── sources/                    # Ověřené externí akademické zdroje (výtažky, audit pravosti, BibTeX)
+│   ├── audit_pravosti_zdroju.md# Ověření zdrojů z NotebookLM, faktické korekce a vyřazené SEO/CAPTCHA položky
+│   ├── references.bib          # 43 ověřených primárních BibTeX referencí pro citování v thesis/
+│   └── extracts/               # Tematické výtažky (škálování, tokenizace, Mamba-3/MLA, Muon, BLiMP, kontext)
+│
+├── slides/                     # Seminární prezentace (YAML + generátor v šabloně FIS VŠE)
+│
+├── data/                       # IGNOROVAT V GITU! (pouze .gitkeep; data/evaluation/ je verzováno)
 │   ├── raw/                    # Původní nestrukturovaný text toki pona (Parquet)
 │   ├── processed/              # Vyčištěný, deduplikovaný text (JSONL, metadata)
 │   ├── evaluation/             # Verzované testovací sady minimálních párů a kompozice
@@ -80,14 +92,13 @@ DP_SLM/
 │
 ├── experiments/                # Orchestrace faktorového pokusu
 │   ├── configs/                # Konfigurace běhů (poc_quick.json, factorial_full.json)
-│   ├── scripts/                # Spouštěcí skripty pro lokál, cluster, evaluaci i R analýzu
+│   ├── scripts/                # Spouštěcí skripty pro lokál, cluster, evaluaci a statistiku
 │   │   ├── analyze_results.py  # Python syntéza 4 statistických modelů a tvorba grafů
-│   │   ├── analysis_models.R   # R skript pro lme4, emmeans a car
 │   │   └── run_experiments.py  # Trénovací pipeline faktorového pokusu
 │   └── notebooks/              # Jupyter notebooky na EDA a tvorbu grafů
 │
 ├── results/                    # Výstupy
-│   ├── figures/                # 7 publikačních grafů (PNG 300 DPI + vektorové PDF)
+│   ├── figures/                # 8 publikačních grafů (PNG 300 DPI + vektorové PDF)
 │   ├── metrics/                # CSV/JSON výsledky, ANOVA tabulka, LMM a GLMM výstupy
 │   └── models/                 # IGNOROVAT V GITU! (checkpointy modelů na disku)
 │
@@ -133,12 +144,7 @@ slm-generate-tests
 ```powershell
 slm-analyze
 ```
-Vygeneruje 7 publikačních grafů v `results/figures/` (PNG a PDF), GLMM analýzu, LMM a statistický report v `results/metrics/statistical_report.md`.
-
-### 6. Spuštění statistické replikace v R
-```powershell
-Rscript experiments/scripts/analysis_models.R
-```
+Vygeneruje 8 publikačních grafů v `results/figures/` (PNG a PDF), GLMM analýzu, LMM a statistický report v `results/metrics/statistical_report.md`.
 
 ---
 
