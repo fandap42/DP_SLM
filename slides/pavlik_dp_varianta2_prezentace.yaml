@@ -1,5 +1,5 @@
 # ==============================================================================
-# Prezentace diplomové práce FIS VŠE – Varianta 2 (auditovaná verze)
+# Prezentace diplomové práce FIS VŠE – Varianta 2 (finální 5minutová verze)
 # Generování:
 #   uv run --no-project --with python-pptx --with pyyaml --with pillow python slides/template/generate.py slides/pavlik_dp_varianta2_prezentace.yaml -o slides/pavlik_dp_varianta2_prezentace.pptx
 # ==============================================================================
@@ -19,48 +19,31 @@ slides:
     subtitle: "Statistické srovnání architektur Transformer a Mamba-3\nVedoucí práce: Ing. Karel Šafr, Ph.D."
     notes: |
       Dobrý den, dnes bych chtěl představit téma své diplomové práce, kterou píšu pod vedením pana doktora Karla Šafra.
-      Zaměřuji se na malé jazykové modely trénované na omezených datech a statisticky porovnávám dvě architektury – Transformer a Mambu.
+      Zaměřuji se na malé jazykové modely trénované na omezených datech a statisticky porovnávám dvě architektury – Transformer a Mambu-3.
 
   # ----------------------------------------------------------------------------
-  # 2. Stav aktuálního vědění
-  # ----------------------------------------------------------------------------
-  - type: content
-    title: "Stav aktuálního vědění"
-    bullets:
-      - "**Velká měřítka:** Čistá Mamba drží krok v\u00A0předpovědi textu, ale zaostává v\u00A0kopírování; nejlépe vycházejí hybridy a\u00A0novější verze – Waleffe et al. 2024, Lahoti et al. 2026."
-      - "**Znakové modely a\u00A0malá data:** Mamba má silné předpoklady pro znakové vzory a\u00A0na gramatice vrcholí už na kratších sekvencích – Wang et al. 2024, Salhan et al. 2025."
-      - "**Opakování malých dat:** Přínos opakovaných epoch klesá a\u00A0bod přeučení závisí na poměru velikosti modelu a\u00A0korpusu – Muennighoff et al. 2023, Xue et al. 2023."
-      - "**Mezera v\u00A0literatuře:** Chybí systematické statistické srovnání obou architektur na malých modelech do 10\u00A0mil. parametrů napříč dělením textu."
-    notes: |
-      Na začátek stručně z čeho vycházím.
-      Většina srovnání Transformeru a Mamby vznikla na velkých modelech od stovek milionů po miliardy parametrů – ukazují, že čistá Mamba stíhá Transformer v předpovědi textu, ale hůře si vede v přesném kopírování; proto dnes vedou hybridy a novější generace jako Mamba-3.
-      U znakových modelů a menších korpusů typu BabyLM se naopak ukázalo, že Mamba dobře zachycuje lokální znakové vzory a na gramatických testech dosahuje maxima už na kratších sekvencích.
-      Výzkum škálování na malých datech zároveň ukazuje, že neexistuje jeden pevný limit počtu epoch – čím větší model na menším korpusu, tím dříve se přeučí.
-      Mezera, do které míří moje práce, je systematické statistické srovnání obou architektur na malých modelech do 10 milionů parametrů napříč třemi typy dělení textu.
-
-  # ----------------------------------------------------------------------------
-  # 3. Cíl práce a proč toki pona
+  # 2. Cíl práce a proč toki pona
   # ----------------------------------------------------------------------------
   - type: content
     title: "Cíl práce a proč toki pona"
     bullets:
-      - "**Cíl práce:** Porovnat Transformer a\u00A0Mambu při tréninku od nuly na malých datech napříč třemi typy dělení textu."
+      - "**Cíl práce:** Porovnat Transformer a\u00A0Mambu-3 při tréninku od nuly na malých datech napříč třemi typy dělení textu."
       - "**Problém běžných jazyků:** U\u00A0malého modelu zabere většinu parametrů samotný slovník, což zkresluje srovnání architektury."
       - "**Proč toki pona:** Umělý jazyk má ~137\u00A0slov a\u00A0pravidelnou gramatiku – slouží jako kontrolovaný hraniční případ, kde většina kapacity jde do zpracování textu."
-      - "**Transformer vs. Mamba:** Transformer pracuje s\u00A0celou větou najednou, Mamba ji zpracovává postupně přes paměť pevné velikosti."
+      - "**Transformer vs. Mamba-3:** Transformer pracuje s\u00A0celou větou najednou, Mamba-3 ji zpracovává postupně přes paměť pevné velikosti."
     notes: |
-      Hlavním cílem práce je porovnat Transformer a Mambu při tréninku od nuly na malých datech napříč znaky, podslovy a celými slovy.
+      Hlavním cílem práce je porovnat Transformer a Mambu-3 při tréninku od nuly na malých datech napříč znaky, podslovy a celými slovy.
       U běžných jazyků zabere u malého modelu většinu parametrů samotný slovník s desítkami tisíc položek.
-      Umělý jazyk toki pona má zhruba 137 slov a pravidelnou gramatiku. Neberu ho jako zmenšeninu velkých anglických modelů, ale jako čistý hraniční případ, kde většina kapacity jde přímo do zpracování textu.
-      Proti sobě tak stavím dva rozdílné principy – Transformer vidí celou větu najednou, zatímco Mamba ji zpracovává postupně přes paměť pevné velikosti.
+      Umělý jazyk toki pona má zhruba 137 slov a pravidelnou gramatiku. Slouží jako kontrolovaný hraniční případ, kde většina kapacity jde přímo do zpracování textu.
+      Proti sobě stavím dva rozdílné principy – Transformer pracuje s celou větou najednou, zatímco Mamba-3 ji zpracovává postupně přes paměť pevné velikosti.
 
   # ----------------------------------------------------------------------------
-  # 4. Hypotézy a výzkumná otázka
+  # 3. Hypotézy a výzkumná otázka
   # ----------------------------------------------------------------------------
   - type: content
     title: "Hypotézy a výzkumná otázka"
     bullets:
-      - "**H1:** Rozdíl v\u00A0chybě na znak mezi Mambou a\u00A0Transformerem se mění podle toho, zda text dělíme po znacích, podslovech nebo slovech."
+      - "**H1:** Rozdíl v\u00A0chybě na znak mezi Mambou-3 a\u00A0Transformerem se mění podle toho, zda text dělíme po znacích, podslovech nebo slovech."
       - "**H2:** Rychlost zlepšování při zvětšování modelu nebo objemu dat se mezi architekturami liší."
       - "**H3:** Náskok gramaticky správné věty nad chybnou se mezi architekturami liší podle typu pravidla."
       - "**Výzkumná otázka:** Liší se průběh chyby a\u00A0bod přeučení, když modely čtou stejná data opakovaně?"
@@ -68,11 +51,11 @@ slides:
       Práce stojí na třech testovatelných hypotézách a jedné výzkumné otázce.
       V H1 testuji, zda se rozdíl obou architektur v chybě na jeden znak změní podle způsobu dělení textu.
       V H2 ověřuji, zda se obě architektury zlepšují stejným tempem při zvětšování modelu a objemu dat.
-      V H3 měřím náskok správné věty nad chybnou přepočítaný na znak a zjišťuji, zda se rozdíly architektur mění podle typu gramatického pravidla.
+      V H3 měřím náskok správné věty nad chybnou a zjišťuji, zda se rozdíly architektur mění podle typu gramatického pravidla.
       Jako otevřenou otázku sleduji průběh chyby a bod přeučení při opakovaném tréninku na stejných datech.
 
   # ----------------------------------------------------------------------------
-  # 5. Datové zdroje a návrh pokusu
+  # 4. Datové zdroje a návrh pokusu
   # ----------------------------------------------------------------------------
   - type: two_column
     title: "Datové zdroje a návrh pokusu"
@@ -92,68 +75,63 @@ slides:
     notes: |
       Korpus skládám ze čtyř veřejných zdrojů v toki pona – Tatoeba, Wikipesija, Lipu Sewi a Poki Lapo – a doplňuji ho sadou gramatických dvojic vět.
       Data zbavím duplicit, ve vyhodnocení oddělím původní texty od překladů a část zdrojů odložím stranou na test zobecnění.
-      Vpravo je návrh pokusu: porovnávám moderní Transformer a Mambu-3 při stejném počtu parametrů mimo slovník a stejném počtu znaků na krok, přičemž zvlášť měřím i výpočetní náročnost. Každou konfiguraci opakuji třikrát až pětkrát a rychlost učení ladím pro každou architekturu zvlášť.
+      Vpravo je návrh pokusu: porovnávám Transformer a Mambu-3 při stejném počtu parametrů mimo slovník a stejném počtu znaků na krok, přičemž zvlášť měřím i výpočetní náročnost. Každou konfiguraci opakuji třikrát až pětkrát a rychlost učení ladím pro každou architekturu zvlášť.
 
   # ----------------------------------------------------------------------------
-  # 6. Statistické metody a ověření hypotéz
+  # 5. Statistické metody a ověření hypotéz
   # ----------------------------------------------------------------------------
   - type: table
     title: "Statistické metody a ověření hypotéz"
-    headers: ["Co testujeme", "Metoda", "Proč tato metoda", "Jak ověříme hypotézu"]
-    col_widths: [2.1, 2.5, 3.3, 3.6]
+    headers: ["Co ověřujeme", "Statistická metoda", "Co sledujeme"]
+    col_widths: [3.2, 2.8, 5.5]
     rows:
       - [
           "H1: Architektura a\u00A0dělení textu",
-          "Faktorová analýza rozptylu a\u00A0kvantilová regrese",
-          "Porovná vliv faktorů na průměrnou chybu i\u00A0nejtěžší texty v\u00A0chvostu",
-          "Test interakce architektury a\u00A0dělení textu; úprava hladiny významnosti pro 3\u00A0hypotézy",
+          "Analýza rozptylu",
+          "Zda se rozdíl architektur v\u00A0chybě na\u00A0znak mění mezi znaky, podslovy a\u00A0slovy",
         ]
       - [
           "H2: Rychlost zlepšování",
-          "Log-log regrese s\u00A0interakcemi a\u00A0bootstrap",
-          "Stabilní odhad lokální rychlosti poklesu na malém rozsahu dat",
-          "Srovnání směrnic poklesu chyby v\u00A0parametrech a\u00A0datech mezi architekturami",
+          "Regrese a\u00A0bootstrap",
+          "Zda chyba klesá s\u00A0velikostí modelu a\u00A0daty u\u00A0obou architektur stejně rychle",
         ]
       - [
           "H3: Gramatické testy",
-          "Lineární smíšený model a\u00A0dvoucestný bootstrap",
-          "Rozdíl skóre na\u00A0znak se nenasytí u\u00A0100\u00A0%; oddělí běhy i\u00A0obtížnost vět",
-          "Test rozdílu náskoku správné věty nad chybnou u\u00A0jednotlivých pravidel",
+          "Smíšený model",
+          "Rozdíl mezi architekturami u\u00A0jednotlivých pravidel po oddělení obtížnosti vět",
         ]
       - [
-          "Otázka: Průběh přeučení",
-          "Vyhlazovací splin, model GEE a\u00A0analýza přežití",
-          "Měření v\u00A0epochách na\u00A0sobě závisí; část modelů se do konce nepřeučí",
-          "Určení bodu přeučení, srovnání křivek v\u00A0čase a\u00A0doby do přeučení",
+          "Výzkumná otázka: Přeučení",
+          "Analýza přežití",
+          "Jak dlouho modely zlepšují výkon při opakování dat, než nastane bod přeučení",
         ]
     notes: |
-      Na tomto slidu je přímé propojení hypotéz a statistických metod.
-      Pro H1 použiji na finální chybě přepočítané na jeden znak faktorovou analýzu rozptylu – ta otestuje interakci architektury a dělení textu, přičemž pro všechny tři hypotézy upravím hladinu významnosti proti falešně významným výsledkům. Protože chyba na dokumentech bývá šikmá, doplním srovnání i kvantilovou regresí pro nejtěžší texty v chvostu a párovým Wilcoxonovým testem jako kontrolou.
-      Pro H2 zvolím log-log regresi s interakcemi a bootstrap přes běhy, protože nelineární zákon s mnoha parametry je na malém rozsahu dat numericky nestabilní. Přímo tak porovnám lokální rychlost poklesu chyby obou architektur.
-      Pro H3 místo prosté procentuální přesnosti, která se u větších modelů rychle nasytí u 100 procent a trpí rozdílnou délkou vět, použiji délkově normalizovaný rozdíl skóre správné a chybné věty na znak – na agregovaných hodnotách za běh a pravidlo nasadím lineární smíšený model v kombinaci s dvoucestným bootstrapem přes běhy i věty.
-      A pro sledování přeučení lokálně určím minimum křivky vyhlazovacím splinem, průběh v čase porovnám marginálním modelem GEE a dobu do přeučení zpracuji analýzou přežití, která bez zkreslení zvládne i běhy, jež se do konce tréninku nepřeučí.
+      Každou část práce ověřuji standardní statistickou metodou odpovídající typu dat.
+      Pro H1 použiji na finální chybě na znak analýzu rozptylu, abych otestoval interakci architektury a dělení textu – případně doplněnou o kvantilovou regresi pro nejtěžší texty a úpravu hladiny významnosti pro tři testy.
+      Pro H2 porovnám rychlost poklesu chyby pomocí log-log regrese a intervaly spolehlivosti pro rozdíl architektur spočítám bootstrapem.
+      Pro H3 použiji smíšený model nad rozdílem skóre správné a chybné věty na znak, který oddělí obtížnost jednotlivých vět i variabilitu běhů.
+      A pro otázku přeučení využiji analýzu přežití, která porovná dobu do bodu přeučení a zvládne i modely, jež se do konce tréninku nepřeučí.
 
   # ----------------------------------------------------------------------------
-  # 7. Jazyk, sazba a nástroje
+  # 6. Jazyk, sazba a nástroje
   # ----------------------------------------------------------------------------
   - type: content
     title: "Jazyk, sazba a nástroje"
     bullets:
-      - "**Jazyk práce:** Čeština."
+      - "**Jazyk práce:** Angličtina."
       - "**Sazba textu:** LaTeX ve fakultní šabloně FIS VŠE, citace přes BibLaTeX."
       - "**Trénink modelů:** Python a\u00A0PyTorch na GPU klastru."
-      - "**Statistická analýza a\u00A0grafy:** Python – statsmodels, SciPy, lifelines a\u00A0matplotlib."
+      - "**Statistická analýza a\u00A0grafy:** Python."
       - "**Správa projektu:** Verzování kódu i\u00A0textu práce na GitHubu."
     notes: |
-      Na závěr ještě formální a technické zázemí: práci píšu v češtině a sázím v LaTeXu ve fakultní šabloně FIS VŠE s citacemi přes BibLaTeX.
-      Trénink modelů běží v Pythonu a PyTorchi na GPU klastru.
-      Veškerou statistiku i grafy dělám čistě v Pythonu pomocí knihoven statsmodels, SciPy, lifelines a matplotlib – všechny metody z předchozí tabulky v nich běží přímo.
+      Na závěr formální a technické zázemí: diplomovou práci budu psát v angličtině a sázet v LaTeXu ve fakultní šabloně FIS VŠE se správou citací přes BibLaTeX.
+      Trénink modelů i celou statistickou analýzu a grafy zpracovávám čistě v Pythonu pomocí PyTorche, statsmodels, SciPy, lifelines a matplotlib.
       Kód i zdrojový text práce verzuji na GitHubu.
 
   # ----------------------------------------------------------------------------
-  # 8. Závěrečný snímek
+  # 7. Závěrečný snímek
   # ----------------------------------------------------------------------------
   - type: closing
-    title: "Děkuji za pozornost"
+    title: "Thank you for your attention"
     author: "Bc. František Pavlík"
     email: "pavf05@vse.cz"
