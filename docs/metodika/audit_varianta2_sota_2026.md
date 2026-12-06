@@ -90,3 +90,28 @@
 2. **Evaluace a data (před pilotem):** Opravit [`metrics.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/metrics.py) (normalizace skóre vět na znak / SLOR), rozšířit [`grammar_generator.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/grammar_generator.py) o těžší a délkově vyrovnané páry, upravit [`downloader.py`](file:///home/fandapka/Documents/git/DP_SLM/src/data/downloader.py) na skutečné oddělení odložených zdrojů a nativních vs. překladových textů.
 3. **Model a trénink (pilot):** Doplnit Mamba-3 spárovanou na $N_{\text{non-emb}} \pm 1\,\%$, zavést exaktní výpočet FLOPs a WSD větve s kontrolním Cosine Decay sanity-checkem.
 4. **Statistická pipeline:** Přepsat [`src/evaluation/stats.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/stats.py) na čistě Python 3pilířovou architekturu (`statsmodels` OLS/WLS/ANOVA/MixedLM/GEE + `SciPy`/bootstrap + `lifelines`), bez falešného označení `smf.logit` jako GLMM.
+
+---
+
+## 5. Navázání na nálezy ze semestrální práce 4ST508 (`neparametricke_metody`)
+
+Forenzní audit sesterského repozitáře `fandap42/neparametricke_metody` (36 běhů faktorového pokusu + 9 běhů 45epochových U-křivek na toki pona, 1 200 testovacích a 600 validačních dokumentů) přinesl pro diplomku čtyři klíčová empirická zjištění a jasný plán přenosu kódu i metod:
+
+### 5.1 Hlavní empirická zjištění (pilotní důkazy pro `DP_SLM`)
+1. **Extrémní nenormalita dokumentového BPB a převrácení pořadí v chvostu ($Q_{0.95}$):** Dokumentové BPB má šikmost `2.62–2.67` a exces špičatosti `10.5–10.9` (párové rozdíly mají špičatost `56–91`). `WORD` vyhrává v průměru (`1.283`) i mediánu (`1.184`), ale má **nejhorší 95. percentil (`2.094` vs. `2.073` BPE vs. `2.045` CHAR)** – pro srovnání Transformer vs. Mamba-3 je proto klíčové sledovat nejen průměr, ale i pravý chvost ($Q_{0.90}, Q_{0.95}$).
+2. **`4.29×` podhodnocení SE bez blokového bootstrapu a `2–2.7×` dominance trénovacích seedů:** Naivní i.i.d. SE podhodnocují chybu domén až `4.29×` a u $R_{\text{crit}}$ je mezi-seedová odchylka (`seed_sd = 0.37–0.54`) 2–2,7× větší než evaluační bootstrapová SE (`0.14–0.24`). To přímo ospravedlňuje **dvoucestný bootstrap (dokumenty × běhy)** a potřebu **5 nezávislých seedů** v diplomce.
+3. **Ostrá U-křivka přeučení na toki pona:** Na všech 9/9 bězích vznikla čistá U-křivka (`+1.28` až `+1.46` BPB po minimu). `WORD`/`BPE` dosáhly minima v ep. `8.0–8.5`, zatímco `CHAR` až v ep. `9.9–10.4` (~2 epochy později) a na ep. 45 je pomalejší memorizací dokonce předběhl (`2.829` vs. `2.899` a `2.973`).
+4. **Silná interakce `tokenizace × měřítko`:** Výhoda `WORD` nad `CHAR` klesla **5×** od `micro/25 %` (`-0.174` BPB) k `mini/100 %` (`-0.034` BPB) – potvrzuje nutnost interakčních modelů (H1/H2).
+
+### 5.2 Co převzít do `DP_SLM` (a co opravit při přenosu)
+* **Neparametrické metody k převzetí (čistý Python):**
+  1. **Kvantilová regrese (`statsmodels.QuantReg` s klastrovým bootstrapem SE)** a analýza chvostu ($Q_{0.90}, Q_{0.95}$) jako doplněk k H1/H2.
+  2. **Dvoucestný blokový bootstrap** (dokumenty/položky × běhy) pro H2 a H3.
+  3. **Párový Wilcoxonův test + Hodges–Lehmann + $r_{\text{rb}}$** jako neparametrická kontrola primárních kontrastů Transformer vs. Mamba-3 (vyšší síla při špičatosti rozdílů > 50).
+  4. **Robustní M-regrese (Huber/Tukey s klastrovými SE)** jako citlivostní kontrola proti 3–5 % odlehlých dokumentů.
+  5. **Kubický vyhlazovací splin** pro lokalizaci bodu přeučení $\hat{R}_{\text{crit}}$ před analýzou přežití (nepoužívat `KernelReg` ani lineárně interpolovaný LOWESS).
+* **Nepřenášet do diplomky (kurzový balast 4ST508):** ověřování axiomů jader / srovnání 4 jader KDE, DKW vs. Čebyšev / Markov / Bernoulli factory, 1D GMM dekompozici domén, samostatnou MC simulaci síly a srovnávání 3 vyhlazovačů.
+* **Technický kód k převzetí z `neparametricke_metody/src/experiment/`:**
+  1. **Bezztrátová tokenizace s 0 % OOV + `verify_roundtrip`** – *ale opravit „separate-space tax“* (v `neparametricke_metody` dělal regex z každé mezery samostatný token, čímž se délky `bpe` a `word` lišily jen o 2,7 %; v diplomce přilepit úvodní mezeru ke slovu styl GPT-2 `Ġ` a logovat byte-fallback rate).
+  2. **Group-aware split po `source_id` + leakage asserty** (odstraní document leakage u `poki_lapo` v současném `DP_SLM/src/data/downloader.py`).
+  3. **Nulová truncace + moderní Transformer (RoPE, SwiGLU, svázané embeddingy, oddělený weight decay, `bf16` trénink + `fp32` evaluace)** + `drop_last=True` (odstraní pilovitý artefakt půlepoch v U-křivce) a reportování jak korpusového (micro), tak dokumentového (macro) BPB.

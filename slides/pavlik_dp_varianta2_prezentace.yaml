@@ -104,8 +104,8 @@ slides:
     rows:
       - [
           "H1: Architektura a\u00A0dělení textu",
-          "Faktorová analýza rozptylu",
-          "Porovná vliv více faktorů současně na finální chybě na\u00A0znak",
+          "Faktorová analýza rozptylu a\u00A0kvantilová regrese",
+          "Porovná vliv faktorů na průměrnou chybu i\u00A0nejtěžší texty v\u00A0chvostu",
           "Test interakce architektury a\u00A0dělení textu; úprava hladiny významnosti pro 3\u00A0hypotézy",
         ]
       - [
@@ -122,16 +122,16 @@ slides:
         ]
       - [
           "Otázka: Průběh přeučení",
-          "Model GEE pro opakovaná měření a\u00A0analýza přežití",
+          "Vyhlazovací splin, model GEE a\u00A0analýza přežití",
           "Měření v\u00A0epochách na\u00A0sobě závisí; část modelů se do konce nepřeučí",
-          "Srovnání nelineárních křivek chyby v\u00A0čase a\u00A0doby do bodu přeučení",
+          "Určení bodu přeučení, srovnání křivek v\u00A0čase a\u00A0doby do přeučení",
         ]
     notes: |
       Na tomto slidu je přímé propojení hypotéz a statistických metod.
-      Pro H1 použiji na finální chybě přepočítané na jeden znak faktorovou analýzu rozptylu – ta otestuje interakci architektury a dělení textu, přičemž pro všechny tři hypotézy upravím hladinu významnosti proti falešně významným výsledkům.
+      Pro H1 použiji na finální chybě přepočítané na jeden znak faktorovou analýzu rozptylu – ta otestuje interakci architektury a dělení textu, přičemž pro všechny tři hypotézy upravím hladinu významnosti proti falešně významným výsledkům. Protože chyba na dokumentech bývá šikmá, doplním srovnání i kvantilovou regresí pro nejtěžší texty v chvostu a párovým Wilcoxonovým testem jako kontrolou.
       Pro H2 zvolím log-log regresi s interakcemi a bootstrap přes běhy, protože nelineární zákon s mnoha parametry je na malém rozsahu dat numericky nestabilní. Přímo tak porovnám lokální rychlost poklesu chyby obou architektur.
       Pro H3 místo prosté procentuální přesnosti, která se u větších modelů rychle nasytí u 100 procent a trpí rozdílnou délkou vět, použiji délkově normalizovaný rozdíl skóre správné a chybné věty na znak – na agregovaných hodnotách za běh a pravidlo nasadím lineární smíšený model v kombinaci s dvoucestným bootstrapem přes běhy i věty.
-      A pro sledování přeučení použiji marginální model GEE pro opakovaná měření s nelineárním průběhem epoch a analýzu přežití, která bez zkreslení zvládne i běhy, jež se do konce tréninku nepřeučí.
+      A pro sledování přeučení lokálně určím minimum křivky vyhlazovacím splinem, průběh v čase porovnám marginálním modelem GEE a dobu do přeučení zpracuji analýzou přežití, která bez zkreslení zvládne i běhy, jež se do konce tréninku nepřeučí.
 
   # ----------------------------------------------------------------------------
   # 7. Jazyk, sazba a nástroje

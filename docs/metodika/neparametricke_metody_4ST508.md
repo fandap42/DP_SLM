@@ -1,9 +1,15 @@
 # Neparametrické metody a analýza přežívání (propojení s 4ST508)
 
-> **Zdroj:** Export z NotebookLM (`Sources/Semestrální práce 4ST508 pro diplomku.html`, 29. 11. 2026).  
+> **Zdroj:** Export z NotebookLM (`Sources/Semestrální práce 4ST508 pro diplomku.html`, 29. 11. 2026) + **aktualizace po dokončení a auditu semestrální práce** (`fandap42/neparametricke_metody`, 12/2026).  
 > **Předmět:** 4ST508 – Neparametrické metody a analýzy přežívání (KSTP FIS VŠE, doc. RNDr. Ivana Malá, CSc. & Mgr. Ing. MUDr. Lubomír Štěpánek, Ph.D., ZS 2026/2027).
 
-Tento dokument mapuje, jak využít neparametrický aparát v R z předmětu 4ST508 jak pro **semestrální práci nad pilotními daty DP_SLM**, tak jako **robustní doplněk hlavní statistické analýzy v diplomové práci** (zejména když jsou větné hodnoty BPC silně zešikmené/multimodální nebo je počet seedů malý).
+> [!IMPORTANT]
+> **Aktuální stav (prosinec 2026):** Semestrální práce byla realizována **čistě v Pythonu** v samostatném repozitáři `fandap42/neparametricke_metody` (36 běhů faktorového pokusu + 9 běhů 45epochových U-křivek na toki pona). Celý forenzní audit jejích výsledků a přesný seznam metod + kódu přenášených do diplomky je shrnut v sekci 5 dokumentu [`audit_varianta2_sota_2026.md`](audit_varianta2_sota_2026.md).
+>
+> **Co z 4ST508 přebíráme do diplomky `DP_SLM` (čistý Python):** kvantilovou regresi a analýzu chvostu ($Q_{0.90}, Q_{0.95}$) s klastrovým bootstrapem, dvoucestný blokový bootstrap (dokumenty × běhy), párový Wilcoxonův test + Hodges–Lehmann jako citlivostní kontrolu, robustní M-regresi s klastrovými SE, kubický vyhlazovací splin pro lokalizaci $R_{\text{crit}}$ a analýzu přežití (`lifelines`).  
+> **Co zůstává výhradně v semestrálce 4ST508:** ověřování axiomů jader/KDE, DKW vs. Čebyšev/Markov, 1D GMM dekompozice, samostatná MC simulace síly a srovnávání 3 vyhlazovačů U-křivky.
+
+Původní pracovní poznámka z NotebookLM níže mapovala předběžné nápady pro R:
 
 ---
 
