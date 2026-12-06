@@ -1,5 +1,5 @@
 # ==============================================================================
-# Prezentace diplomové práce FIS VŠE – Varianta 2
+# Prezentace diplomové práce FIS VŠE – Varianta 2 (auditovaná verze)
 # Generování:
 #   uv run --no-project --with python-pptx --with pyyaml --with pillow python slides/template/generate.py slides/pavlik_dp_varianta2_prezentace.yaml -o slides/pavlik_dp_varianta2_prezentace.pptx
 # ==============================================================================
@@ -19,43 +19,60 @@ slides:
     subtitle: "Statistické srovnání architektur Transformer a Mamba\nVedoucí práce: Ing. Karel Šafr, Ph.D."
     notes: |
       Dobrý den, dnes bych chtěl představit téma své diplomové práce, kterou píšu pod vedením pana doktora Karla Šafra.
-      Zaměřuji se na malé jazykové modely trénované na malých datech a porovnávám dvě architektury – Transformer a Mambu.
+      Zaměřuji se na malé jazykové modely trénované na omezených datech a statisticky porovnávám dvě architektury – Transformer a Mambu.
 
   # ----------------------------------------------------------------------------
-  # 2. Cíl práce a proč toki pona
+  # 2. Stav aktuálního vědění
+  # ----------------------------------------------------------------------------
+  - type: content
+    title: "Stav aktuálního vědění"
+    bullets:
+      - "**Velká měřítka:** Čistá Mamba drží krok v\u00A0předpovědi textu, ale zaostává v\u00A0kopírování; nejlépe vycházejí hybridy a\u00A0novější verze – Waleffe et al. 2024, Lahoti et al. 2026."
+      - "**Znakové modely a\u00A0malá data:** Mamba má silné předpoklady pro znakové vzory a\u00A0na gramatice vrcholí už na kratších sekvencích – Wang et al. 2024, Salhan et al. 2025."
+      - "**Opakování malých dat:** Přínos opakovaných epoch klesá a\u00A0bod přeučení závisí na poměru velikosti modelu a\u00A0korpusu – Muennighoff et al. 2023, Xue et al. 2023."
+      - "**Mezera v\u00A0literatuře:** Chybí systematické statistické srovnání obou architektur na malých modelech do 10\u00A0mil. parametrů napříč dělením textu."
+    notes: |
+      Na začátek stručně z čeho vycházím.
+      Většina srovnání Transformeru a Mamby vznikla na velkých modelech od stovek milionů po miliardy parametrů – ukazují, že čistá Mamba stíhá Transformer v předpovědi textu, ale hůře si vede v přesném kopírování; proto dnes vedou hybridy a novější generace jako Mamba-3.
+      U znakových modelů a menších korpusů typu BabyLM se naopak ukázalo, že Mamba dobře zachycuje lokální znakové vzory a na gramatických testech dosahuje maxima už na kratších sekvencích.
+      Výzkum škálování na malých datech zároveň ukazuje, že neexistuje jeden pevný limit počtu epoch – čím větší model na menším korpusu, tím dříve se přeučí.
+      Mezera, do které míří moje práce, je systematické statistické srovnání obou architektur na malých modelech do 10 milionů parametrů napříč třemi typy dělení textu.
+
+  # ----------------------------------------------------------------------------
+  # 3. Cíl práce a proč toki pona
   # ----------------------------------------------------------------------------
   - type: content
     title: "Cíl práce a proč toki pona"
     bullets:
-      - "**Cíl práce:** Porovnat Transformer a\u00A0Mambu při tréninku od nuly na malých datech."
-      - "**Problém běžných jazyků:** U\u00A0malého modelu zabere většinu parametrů samotný slovník."
-      - "**Proč toki pona:** Umělý jazyk má ~137 slov a\u00A0jednoduchou gramatiku, takže většina kapacity jde do samotného učení jazyka."
+      - "**Cíl práce:** Porovnat Transformer a\u00A0Mambu při tréninku od nuly na malých datech napříč třemi typy dělení textu."
+      - "**Problém běžných jazyků:** U\u00A0malého modelu zabere většinu parametrů samotný slovník, což zkresluje srovnání architektury."
+      - "**Proč toki pona:** Umělý jazyk má ~137\u00A0slov a\u00A0pravidelnou gramatiku – slouží jako kontrolovaný hraniční případ, kde většina kapacity jde do zpracování textu."
       - "**Transformer vs. Mamba:** Transformer pracuje s\u00A0celou větou najednou, Mamba ji zpracovává postupně přes paměť pevné velikosti."
     notes: |
-      Cílem práce je férově porovnat Transformer a Mambu při tréninku od nuly na omezeném množství dat.
-      Když trénujeme malý model na běžném jazyce, zabere většinu jeho parametrů slovník s desítkami tisíc položek.
-      Umělý jazyk toki pona má jen zhruba 137 slov a jednoduchou, pravidelnou gramatiku. Díky tomu jde většina kapacity přímo do samotného učení jazyka.
-      Transformer pracuje s celou dosavadní větou najednou, zatímco Mamba ji zpracovává postupně a ukládá kontext do paměti pevné velikosti.
+      Hlavním cílem práce je porovnat Transformer a Mambu při tréninku od nuly na malých datech napříč znaky, podslovy a celými slovy.
+      U běžných jazyků zabere u malého modelu většinu parametrů samotný slovník s desítkami tisíc položek.
+      Umělý jazyk toki pona má zhruba 137 slov a pravidelnou gramatiku. Neberu ho jako zmenšeninu velkých anglických modelů, ale jako čistý hraniční případ, kde většina kapacity jde přímo do zpracování textu.
+      Proti sobě tak stavím dva rozdílné principy – Transformer vidí celou větu najednou, zatímco Mamba ji zpracovává postupně přes paměť pevné velikosti.
 
   # ----------------------------------------------------------------------------
-  # 3. Hypotézy a výzkumná otázka
+  # 4. Hypotézy a výzkumná otázka
   # ----------------------------------------------------------------------------
   - type: content
     title: "Hypotézy a výzkumná otázka"
     bullets:
-      - "**H1:** Rozdíl mezi Mambou a\u00A0Transformerem se mění podle toho, zda text dělíme po znacích, podslovech nebo slovech."
-      - "**H2:** Rychlost zlepšování při zvětšování modelu nebo objemu dat se u\u00A0obou architektur liší."
-      - "**H3:** Úspěšnost v\u00A0gramatických testech se mezi architekturami liší podle typu pravidla."
-      - "**Výzkumná otázka:** Liší se průběh a\u00A0bod přeučení, když modely čtou data opakovaně?"
+      - "**H1:** Rozdíl v\u00A0chybě na znak mezi Mambou a\u00A0Transformerem se mění podle toho, zda text dělíme po znacích, podslovech nebo slovech."
+      - "**H2:** Rychlost zlepšování při zvětšování modelu nebo objemu dat se mezi architekturami liší."
+      - "**H3:** Náskok gramaticky správné věty nad chybnou se mezi architekturami liší podle typu pravidla."
+      - "**Výzkumná otázka:** Liší se průběh chyby a\u00A0bod přeučení, když modely čtou stejná data opakovaně?"
     notes: |
-      Práce stojí na třech hypotézách a jedné otevřené otázce.
-      V H1 testuji, zda se rozdíl obou architektur změní, když text rozdělíme na znaky místo celých slov, takže jsou věty několikanásobně delší.
-      V H2 ověřuji, jestli se obě architektury zlepšují stejným tempem, když přidáváme parametry nebo data.
-      V H3 mě zajímá, jestli se liší jejich úspěšnost u různých gramatických pravidel.
-      K tomu sleduji jako otevřenou otázku, jak rychle se obě architektury začnou přeučovat, když čtou stejná data opakovaně.
+      Práce stojí na třech testovatelných hypotézách a jedné výzkumné otázce.
+      V H1 testuji, zda se rozdíl obou architektur v chybě na jeden znak změní podle způsobu dělení textu.
+      V H2 ověřuji, zda se obě architektury zlepšují stejným tempem při zvětšování modelu a objemu dat.
+      V H3 měřím náskok správné věty nad chybnou přepočítaný na znak a zjišťuji, zda se rozdíly architektur mění podle typu gramatického pravidla.
+      Jako otevřenou otázku sleduji průběh chyby a bod přeučení při opakovaném tréninku na stejných datech.
 
   # ----------------------------------------------------------------------------
-  # 4. Datové zdroje a návrh pokusu
+  # 5. Datové zdroje a návrh pokusu
   # ----------------------------------------------------------------------------
   - type: two_column
     title: "Datové zdroje a návrh pokusu"
@@ -64,66 +81,60 @@ slides:
       - "**Tatoeba:** Krátké věty a\u00A0překlady."
       - "**Wikipesija:** Encyklopedické články."
       - "**Lipu Sewi a\u00A0Poki Lapo:** Delší texty, překlady a\u00A0články."
-      - "**Gramatické testy:** Dvojice správné a\u00A0chybné věty."
-      - "**Příprava dat:** Odstranění duplicit a\u00A0test na nových zdrojích."
+      - "**Gramatické testy:** Dvojice správné a\u00A0chybné věty pro test syntaxe."
+      - "**Příprava dat:** Odstranění duplicit, oddělení překladů a\u00A0nové zdroje na\u00A0test."
     right_title: "Návrh pokusu"
     right_bullets:
-      - "2 architektury se stejným počtem parametrů mimo slovník."
-      - "3 dělení textu se stejným objemem znaků na\u00A0krok."
-      - "Velikost 100 tis. až 10 mil. parametrů, různé objemy dat a\u00A0epochy."
-      - "3 až 5 opakování a\u00A0ladění rychlosti učení pro každou architekturu."
+      - "Transformer a\u00A0Mamba-2/3 se stejným počtem parametrů mimo slovník."
+      - "3\u00A0dělení textu se stejným objemem znaků na\u00A0krok a\u00A0měřením výpočtu."
+      - "Velikost 100\u00A0tis. až 10\u00A0mil. parametrů, různé objemy dat a\u00A0epochy."
+      - "3\u00A0až 5\u00A0opakování a\u00A0ladění rychlosti učení pro každou architekturu."
     notes: |
-      Korpus skládám ze čtyř veřejných zdrojů textů v toki pona – Tatoeba, Wikipesija, Lipu Sewi a Poki Lapo – a doplňuji ho sadou gramatických dvojic vět.
-      Odstraním duplicity a část zdrojů odložím stranou, abych otestoval, jak modely zvládají texty z nového prostředí.
-      Vpravo je návrh pokusu: hlídám si stejný počet parametrů mimo slovník, stejný počet znaků v každém kroku tréninku, ladění rychlosti učení zvlášť pro oba modely a tři až pět opakování pro oddělení náhodné variability.
+      Korpus skládám ze čtyř veřejných zdrojů v toki pona – Tatoeba, Wikipesija, Lipu Sewi a Poki Lapo – a doplňuji ho sadou gramatických dvojic vět.
+      Data zbavím duplicit, ve vyhodnocení oddělím původní texty od překladů a část zdrojů odložím stranou na test zobecnění.
+      Vpravo je návrh pokusu: porovnávám moderní Transformer a Mambu-2 nebo Mambu-3 při stejném počtu parametrů mimo slovník a stejném počtu znaků na krok, přičemž zvlášť měřím i výpočetní náročnost. Každou konfiguraci opakuji třikrát až pětkrát a rychlost učení ladím pro každou architekturu zvlášť.
 
   # ----------------------------------------------------------------------------
-  # 5. Měření výkonu a ověření H1
+  # 6. Statistické metody a ověření hypotéz
   # ----------------------------------------------------------------------------
-  - type: content
-    title: "Měření výkonu a ověření H1"
-    bullets:
-      - "**Chyba na jeden znak:** Přepočet chyby předpovědi na znak umožní srovnat znaky, podslova i\u00A0slova."
-      - "**Analýza rozptylu pro H1:** Porovná finální chybu modelů a\u00A0ověří, zda se rozdíl architektur mění podle dělení textu."
-      - "**Co zjistíme:** Jak velkou část rozdílů vysvětlí architektura, jak velkou dělení textu a\u00A0jejich kombinace."
-      - "**Vícenásobné testování:** Protože testujeme tři hypotézy, upravíme hladinu významnosti proti falešně významným výsledkům."
+  - type: table
+    title: "Statistické metody a ověření hypotéz"
+    headers: ["Co testujeme", "Metoda", "Proč tato metoda", "Jak ověříme hypotézu"]
+    col_widths: [2.1, 2.5, 3.3, 3.6]
+    rows:
+      - [
+          "H1: Architektura a\u00A0dělení textu",
+          "Faktorová analýza rozptylu",
+          "Porovná vliv více faktorů současně na finální chybě na\u00A0znak",
+          "Test interakce architektury a\u00A0dělení textu; úprava hladiny významnosti pro 3\u00A0hypotézy",
+        ]
+      - [
+          "H2: Rychlost zlepšování",
+          "Log-log regrese s\u00A0interakcemi a\u00A0bootstrap",
+          "Stabilní odhad lokální rychlosti poklesu na malém rozsahu dat",
+          "Srovnání směrnic poklesu chyby v\u00A0parametrech a\u00A0datech mezi architekturami",
+        ]
+      - [
+          "H3: Gramatické testy",
+          "Lineární smíšený model a\u00A0dvoucestný bootstrap",
+          "Rozdíl skóre na\u00A0znak se nenasytí u\u00A0100\u00A0%; oddělí běhy i\u00A0obtížnost vět",
+          "Test rozdílu náskoku správné věty nad chybnou u\u00A0jednotlivých pravidel",
+        ]
+      - [
+          "Otázka: Průběh přeučení",
+          "Model GEE pro opakovaná měření a\u00A0analýza přežití",
+          "Měření v\u00A0epochách na\u00A0sobě závisí; část modelů se do konce nepřeučí",
+          "Srovnání nelineárních křivek chyby v\u00A0čase a\u00A0doby do bodu přeučení",
+        ]
     notes: |
-      Abych mohl porovnat model čtoucí po znacích s modelem čtoucím po slovech, přepočítávám chybu předpovědi na jeden znak.
-      Na nejlepších hodnotách z každého běhu použiji analýzu rozptylu – ta ověří H1 a ukáže, kolik z rozdílů vysvětlí architektura, dělení textu a jejich vzájemná kombinace.
-      Protože testuji tři hypotézy najednou, upravím hladiny významnosti korekcí pro vícenásobné testování proti falešně významným výsledkům.
+      Na tomto slidu je přímé propojení hypotéz a statistických metod.
+      Pro H1 použiji na finální chybě přepočítané na jeden znak faktorovou analýzu rozptylu – ta otestuje interakci architektury a dělení textu, přičemž pro všechny tři hypotézy upravím hladinu významnosti proti falešně významným výsledkům.
+      Pro H2 zvolím log-log regresi s interakcemi a bootstrap přes běhy, protože nelineární zákon s mnoha parametry je na malém rozsahu dat numericky nestabilní. Přímo tak porovnám lokální rychlost poklesu chyby obou architektur.
+      Pro H3 místo prosté procentuální přesnosti, která se u větších modelů rychle nasytí u 100 procent a trpí rozdílnou délkou vět, použiji délkově normalizovaný rozdíl skóre správné a chybné věty na znak – na agregovaných hodnotách za běh a pravidlo nasadím lineární smíšený model v kombinaci s dvoucestným bootstrapem přes běhy i věty.
+      A pro sledování přeučení použiji marginální model GEE pro opakovaná měření s nelineárním průběhem epoch a analýzu přežití, která bez zkreslení zvládne i běhy, jež se do konce tréninku nepřeučí.
 
   # ----------------------------------------------------------------------------
-  # 6. Průběh učení, přeučení a ověření H2
-  # ----------------------------------------------------------------------------
-  - type: content
-    title: "Průběh učení, přeučení a ověření H2"
-    bullets:
-      - "**Smíšený model pro křivky učení:** Měření z\u00A0jednoho běhu v\u00A0čase na\u00A0sobě závisí, proto nestačí běžná regrese."
-      - "**Pozdní přeučení:** Když se model do konce tréninku nepřeučí, nenahrazujeme hodnotu maximem, ale pracujeme s\u00A0neúplným pozorováním."
-      - "**Nelineární regrese pro H2:** Proloží pokles chyby podle velikosti modelu, objemu dat a\u00A0počtu opakování pro obě architektury."
-      - "**Bootstrap:** Opakovaným převzorkováním běhů spočítáme intervaly spolehlivosti pro rozdíl obou architektur."
-    notes: |
-      Při sledování chyby přes epochy měříme tentýž model opakovaně v čase, takže data na sobě závisí. Proto místo běžné regrese použiji smíšený model, který tuhle závislost i variabilitu jednotlivých běhů zohlední.
-      Pokud se některý model do konce tréninku nezačne přeučovat, nenahrazuji bod přeučení konečnou epochou, ale zpracuji ho jako neúplné pozorování.
-      Pro H2 odhadnu nelineární regresí křivky zlepšování pro obě architektury a pomocí bootstrapu přes běhy spočítám intervaly spolehlivosti pro jejich rozdíl.
-
-  # ----------------------------------------------------------------------------
-  # 7. Vyhodnocení gramatiky a ověření H3
-  # ----------------------------------------------------------------------------
-  - type: content
-    title: "Vyhodnocení gramatiky a ověření H3"
-    bullets:
-      - "**Data pro H3:** U\u00A0každé dvojice vět dostaneme 1 nebo 0 podle toho, zda model upřednostnil správnou větu."
-      - "**Logistický smíšený model:** Prostý průměr by zakryl, že některé věty jsou snadné a\u00A0jiné těžké."
-      - "**Oddělení zdrojů rozptylu:** Model oddělí obtížnost jednotlivých vět a\u00A0variabilitu běhu od vlivu architektury."
-      - "**Co zjistíme:** U\u00A0kterých pravidel častěji uspěje Transformer a\u00A0kde Mamba."
-    notes: |
-      Třetí hypotézu testuji na dvojicích správné a chybné věty, kde je výsledek pro každou dvojici jedna nebo nula.
-      Prostý průměr úspěšnosti by skryl, že jednotlivé věty mají různou obtížnost a stejná sada se testuje na více bězích.
-      Proto použiji logistický smíšený model – ten oddělí obtížnost vět i variabilitu běhu a ukáže, u kterých gramatických pravidel častěji uspěje Transformer a kde Mamba.
-
-  # ----------------------------------------------------------------------------
-  # 8. Jazyk, sazba a nástroje
+  # 7. Jazyk, sazba a nástroje
   # ----------------------------------------------------------------------------
   - type: content
     title: "Jazyk, sazba a nástroje"
@@ -131,15 +142,16 @@ slides:
       - "**Jazyk práce:** Čeština."
       - "**Sazba textu:** LaTeX ve fakultní šabloně FIS VŠE, citace přes BibLaTeX."
       - "**Trénink modelů:** Python a\u00A0PyTorch na GPU klastru."
-      - "**Statistická analýza a\u00A0grafy:** Python."
+      - "**Statistická analýza a\u00A0grafy:** Python – statsmodels, SciPy, lifelines a\u00A0matplotlib."
       - "**Správa projektu:** Verzování kódu i\u00A0textu práce na GitHubu."
     notes: |
-      Na závěr ještě technické zázemí: práci píšu v češtině a sázím v LaTeXu ve fakultní šabloně FIS VŠE se správou citací přes BibLaTeX.
-      Trénink modelů i celou statistickou analýzu a grafy dělám v Pythonu s využitím PyTorche a GPU klastru.
-      Kód i text práce verzuji na GitHubu.
+      Na závěr ještě formální a technické zázemí: práci píšu v češtině a sázím v LaTeXu ve fakultní šabloně FIS VŠE s citacemi přes BibLaTeX.
+      Trénink modelů běží v Pythonu a PyTorchi na GPU klastru.
+      Veškerou statistiku i grafy dělám čistě v Pythonu pomocí knihoven statsmodels, SciPy, lifelines a matplotlib – všechny metody z předchozí tabulky v nich běží přímo.
+      Kód i zdrojový text práce verzuji na GitHubu.
 
   # ----------------------------------------------------------------------------
-  # 9. Závěrečný snímek
+  # 8. Závěrečný snímek
   # ----------------------------------------------------------------------------
   - type: closing
     title: "Děkuji za pozornost"
