@@ -16,7 +16,7 @@ slides:
   # ----------------------------------------------------------------------------
   - type: title
     title: "Small Language Models\nna malých datech"
-    subtitle: "Statistické srovnání architektur Transformer a Mamba\nVedoucí práce: Ing. Karel Šafr, Ph.D."
+    subtitle: "Statistické srovnání architektur Transformer a Mamba-3\nVedoucí práce: Ing. Karel Šafr, Ph.D."
     notes: |
       Dobrý den, dnes bych chtěl představit téma své diplomové práce, kterou píšu pod vedením pana doktora Karla Šafra.
       Zaměřuji se na malé jazykové modely trénované na omezených datech a statisticky porovnávám dvě architektury – Transformer a Mambu.
@@ -85,14 +85,14 @@ slides:
       - "**Příprava dat:** Odstranění duplicit, oddělení překladů a\u00A0nové zdroje na\u00A0test."
     right_title: "Návrh pokusu"
     right_bullets:
-      - "Transformer a\u00A0Mamba-2/3 se stejným počtem parametrů mimo slovník."
+      - "Transformer a\u00A0Mamba-3 se stejným počtem parametrů mimo slovník."
       - "3\u00A0dělení textu se stejným objemem znaků na\u00A0krok a\u00A0měřením výpočtu."
       - "Velikost 100\u00A0tis. až 10\u00A0mil. parametrů, různé objemy dat a\u00A0epochy."
       - "3\u00A0až 5\u00A0opakování a\u00A0ladění rychlosti učení pro každou architekturu."
     notes: |
       Korpus skládám ze čtyř veřejných zdrojů v toki pona – Tatoeba, Wikipesija, Lipu Sewi a Poki Lapo – a doplňuji ho sadou gramatických dvojic vět.
       Data zbavím duplicit, ve vyhodnocení oddělím původní texty od překladů a část zdrojů odložím stranou na test zobecnění.
-      Vpravo je návrh pokusu: porovnávám moderní Transformer a Mambu-2 nebo Mambu-3 při stejném počtu parametrů mimo slovník a stejném počtu znaků na krok, přičemž zvlášť měřím i výpočetní náročnost. Každou konfiguraci opakuji třikrát až pětkrát a rychlost učení ladím pro každou architekturu zvlášť.
+      Vpravo je návrh pokusu: porovnávám moderní Transformer a Mambu-3 při stejném počtu parametrů mimo slovník a stejném počtu znaků na krok, přičemž zvlášť měřím i výpočetní náročnost. Každou konfiguraci opakuji třikrát až pětkrát a rychlost učení ladím pro každou architekturu zvlášť.
 
   # ----------------------------------------------------------------------------
   # 6. Statistické metody a ověření hypotéz

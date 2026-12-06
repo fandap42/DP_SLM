@@ -80,7 +80,7 @@
 
 ### Past 6: Zastaralost při srovnání pouze Mamba-1 (2023) a drobné nesrovnalosti v pilotním kódu
 * **Problém:** Porovnávat v roce 2026 jen Mamba-1 proti modernímu Transformeru (RoPE + SwiGLU + RMSNorm) vystavuje práci oprávněné námitce zastaralosti – dnes existují Mamba-2 (SSD, 2024) a Mamba-3 (2026, komplexní stavy + MIMO). Navíc `src/data/downloader.py` zatím dělí data 80/10/10 *uvnitř* zdrojů (nemá ještě skutečný hold-out celého zdroje) a `results/metrics/statistical_report.md` obsahuje zbytkové textové nesrovnalosti ze staršího běhu (např. řádek 142 vs. tabulka).
-* **Oprava:** V hlavním experimentu nasadit **Mamba-2** nebo **Mamba-3** (`state-spaces/mamba`, případně s čistou PyTorch SSD referencí), sladit `downloader.py` se zdrojovým rozdělením a před ostrým vyhodnocením opravit `src/evaluation/stats.py` a `metrics.py`.
+* **Oprava:** V hlavním experimentu nasadit **Mamba-3** (`state-spaces/mamba`, `arXiv:2603.15569`, případně s čistou PyTorch referencí pro pilot na CPU/ROCm), sladit `downloader.py` se zdrojovým rozdělením a před ostrým vyhodnocením opravit `src/evaluation/stats.py` a `metrics.py`.
 
 ---
 
@@ -88,5 +88,5 @@
 
 1. **Prezentace (hned):** Přidat snímek *Stav aktuálního vědění*, zpřesnit statistickou část na čistý Python (bez falešného slibu R-kového binomického GLMM s AR(1) LMM; místo toho jasné propojení **Metoda → Proč → Jak ověří H1/H2/H3** včetně délkově normalizovaného rozdílu skóre pro gramatiku a marginálního modelu / analýzy přežití pro křivky učení a přeučení).
 2. **Evaluace a data (před pilotem):** Opravit [`metrics.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/metrics.py) (normalizace skóre vět na znak / SLOR), rozšířit [`grammar_generator.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/grammar_generator.py) o těžší a délkově vyrovnané páry, upravit [`downloader.py`](file:///home/fandapka/Documents/git/DP_SLM/src/data/downloader.py) na skutečné oddělení odložených zdrojů a nativních vs. překladových textů.
-3. **Model a trénink (pilot):** Doplnit Mamba-2 / Mamba-3 spárovanou na $N_{\text{non-emb}} \pm 1\,\%$, zavést exaktní výpočet FLOPs a WSD větve s kontrolním Cosine Decay sanity-checkem.
+3. **Model a trénink (pilot):** Doplnit Mamba-3 spárovanou na $N_{\text{non-emb}} \pm 1\,\%$, zavést exaktní výpočet FLOPs a WSD větve s kontrolním Cosine Decay sanity-checkem.
 4. **Statistická pipeline:** Přepsat [`src/evaluation/stats.py`](file:///home/fandapka/Documents/git/DP_SLM/src/evaluation/stats.py) na čistě Python 3pilířovou architekturu (`statsmodels` OLS/WLS/ANOVA/MixedLM/GEE + `SciPy`/bootstrap + `lifelines`), bez falešného označení `smf.logit` jako GLMM.
