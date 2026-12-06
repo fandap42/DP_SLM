@@ -1,0 +1,387 @@
+% ==============================================================================
+% Verified Bibliography Database (DP_SLM)
+% Extracted and verified from NotebookLM export (December 2026).
+% Tier 1: Peer-reviewed conference/journal papers, primary arXiv preprints,
+%         and foundational primary technical reports.
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% 1. Scaling Laws & Data-Constrained Language Modeling
+% ------------------------------------------------------------------------------
+
+@article{kaplan2020scaling,
+  title={Scaling Laws for Neural Language Models},
+  author={Kaplan, Jared and McCandlish, Sam and Henighan, Tom and Brown, Tom B. and Chess, Benjamin and Child, Rewon and Gray, Scott and Radford, Alec and Wu, Jeffrey and Amodei, Dario},
+  journal={arXiv preprint arXiv:2001.08361},
+  year={2020},
+  url={https://arxiv.org/abs/2001.08361}
+}
+
+@article{hoffmann2022training,
+  title={Training Compute-Optimal Large Language Models},
+  author={Hoffmann, Jordan and Borgeaud, Sebastian and Mensch, Arthur and Buchatskaya, Elena and Cai, Trevor and Rutherford, Eliza and de Las Casas, Diego and Hendricks, Lisa Anne and Welbl, Johannes and Clark, Aidan and others},
+  journal={arXiv preprint arXiv:2203.15556},
+  year={2022},
+  url={https://arxiv.org/abs/2203.15556}
+}
+
+@inproceedings{muennighoff2023scaling,
+  title={Scaling Data-Constrained Language Models},
+  author={Muennighoff, Niklas and Rush, Alexander M. and Barak, Boaz and Le Scao, Teven and Piktus, Aleksandra and Tazi, Nouamane and Pyysalo, Sampo and Wolf, Thomas and Raffel, Colin},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={36},
+  year={2023},
+  eprint={2305.16264},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2305.16264}
+}
+
+@inproceedings{kiyomaru2026synthetic,
+  title={Scaling Data-Constrained Language Models with Synthetic Data},
+  author={Kiyomaru, Hirokazu and Oda, Yusuke and Kodama, Takashi and Liu, Chaoran and Kawahara, Daisuke},
+  booktitle={Findings of the Association for Computational Linguistics: EACL 2026},
+  year={2026},
+  url={https://aclanthology.org/2026.findings-eacl.52/}
+}
+
+@inproceedings{chang2024parameter,
+  title={Scaling Parameter-Constrained Language Models with Quality Data},
+  author={Chang, Ernie and Paltenghi, Matteo and Li, Yang and Lin, Pin-Jie and Zhao, Changsheng and Huber, Patrick and Liu, Zechun and Rabatin, Rastislav and Shi, Yangyang and Chandra, Vikas},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  year={2024},
+  url={https://aclanthology.org/2024.emnlp-industry.8/}
+}
+
+@inproceedings{wang2024scalingarch,
+  title={Scaling Laws Across Model Architectures: A Comparative Analysis of Dense and MoE Models in Large Language Models},
+  author={Wang, Siqi and Chen, Zhengyu and Li, Bei and He, Keqing and Zhang, Min and Wang, Jingang},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year={2024},
+  url={https://aclanthology.org/2024.emnlp-main.319/}
+}
+
+@article{longpre2025atlas,
+  title={{ATLAS}: Adaptive Transfer Scaling Laws for Multilingual Pretraining, Finetuning, and Decoding the Curse of Multilinguality},
+  author={Longpre, Shayne and Kudugunta, Sneha and Muennighoff, Niklas and Hsu, I-Hung and Caswell, Isaac and Pentland, Alex and Ar{\i}k, Sercan {\"O}. and Lee, Chen-Yu and Ebrahimi, Sayna},
+  journal={arXiv preprint arXiv:2510.22037},
+  year={2025},
+  url={https://arxiv.org/abs/2510.22037}
+}
+
+@article{hagele2024wsd,
+  title={Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations},
+  author={H{\"a}gele, Alexander and Bakouch, Elie and Kosson, Atli and Allal, Loubna Ben and Von Werra, Leandro and Jaggi, Martin},
+  journal={arXiv preprint arXiv:2405.18392},
+  year={2024},
+  url={https://arxiv.org/abs/2405.18392}
+}
+
+% ------------------------------------------------------------------------------
+% 2. Tokenization, Vocabulary Scaling & Byte-Level Modeling
+% ------------------------------------------------------------------------------
+
+@inproceedings{sennrich2016neural,
+  title={Neural Machine Translation of Rare Words with Subword Units},
+  author={Sennrich, Rico and Haddow, Barry and Birch, Alexandra},
+  booktitle={Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages={1715--1725},
+  year={2016},
+  eprint={1508.07909},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/1508.07909}
+}
+
+@inproceedings{tao2024vocabulary,
+  title={Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies},
+  author={Tao, Chaofan and Liu, Qian and Dou, Longxu and Muennighoff, Niklas and Wan, Zhongwei and Luo, Ping and Lin, Min and Wong, Ngai},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2024},
+  eprint={2407.13623},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2407.13623}
+}
+
+@inproceedings{pagnoni2025blt,
+  title={Byte Latent Transformer: Patches Scale Better Than Tokens},
+  author={Pagnoni, Artidoro and Pasunuru, Ram and Rodriguez, Pedro and Nguyen, John and Muller, Benjamin and Li, Margaret and Zhou, Chunting and Yu, Lili and Weston, Jason and Zettlemoyer, Luke and Ghosh, Gargi and Lewis, Mike and Holtzman, Ari and Iyer, Srinivasan},
+  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year={2025},
+  url={https://aclanthology.org/2025.acl-long.453/}
+}
+
+@article{limisiewicz2026compute,
+  title={Compute Optimal Tokenization},
+  author={Limisiewicz, Tomasz and Pagnoni, Artidoro and Iyer, Srinivasan and Lewis, Mike and Mehta, Sachin and Liu, Alisa and Li, Margaret and Ghosh, Gargi and Zettlemoyer, Luke},
+  journal={arXiv preprint arXiv:2605.01188},
+  year={2026},
+  url={https://arxiv.org/abs/2605.01188}
+}
+
+@article{yu2025vocabulary,
+  title={Scaling {LLM} Pre-training with Vocabulary Curriculum},
+  author={Yu, Fangyuan},
+  journal={arXiv preprint arXiv:2502.17910},
+  year={2025},
+  url={https://arxiv.org/abs/2502.17910}
+}
+
+@inproceedings{chowdhury2026benchmarking,
+  title={Benchmarking Byte-Pair Encoding Tokenizers on Different Languages with Bits per Byte},
+  author={Chowdhury, Soham and Woolf, Warren Reagan},
+  booktitle={Proceedings of the 1st Workshop on Multilinguality in the Era of Large Language Models (MeLLM @ ACL 2026)},
+  year={2026},
+  url={https://aclanthology.org/2026.mellm-1.27/}
+}
+
+% ------------------------------------------------------------------------------
+% 3. Architectures: Transformers, Mamba (1/2/3), MLA & Interpretability
+% ------------------------------------------------------------------------------
+
+@inproceedings{vaswani2017attention,
+  title={Attention Is All You Need},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={30},
+  year={2017}
+}
+
+@article{gu2023mamba,
+  title={Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  author={Gu, Albert and Dao, Tri},
+  journal={arXiv preprint arXiv:2312.00752},
+  year={2023},
+  url={https://arxiv.org/abs/2312.00752}
+}
+
+@inproceedings{dao2024mamba2,
+  title={Transformers are {SSM}s: Generalized Models and Efficient Algorithms Through Structured State Space Duality},
+  author={Dao, Tri and Gu, Albert},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2024},
+  eprint={2405.21060},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2405.21060}
+}
+
+@article{lahoti2026mamba3,
+  title={Mamba-3: Improved Sequence Modeling using State Space Principles},
+  author={Lahoti, Aakash and Li, Kevin Y. and Chen, Berlin and Wang, Caitlin and Bick, Aviv and Kolter, J. Zico and Dao, Tri and Gu, Albert},
+  journal={arXiv preprint arXiv:2603.15569},
+  year={2026},
+  url={https://arxiv.org/abs/2603.15569}
+}
+
+@article{deepseek2024v2,
+  title={{DeepSeek-V2}: A Strong, Economical, and Efficient Mixture-of-Experts Language Model},
+  author={{DeepSeek-AI} and Liu, Aixin and Feng, Bei and Wang, Bin and Wang, Bingxuan and Liu, Bo and Zhao, Chenggang and Dengr, Chengqi and Ruan, Chong and Dai, Damai and others},
+  journal={arXiv preprint arXiv:2405.04434},
+  year={2024},
+  url={https://arxiv.org/abs/2405.04434}
+}
+
+@article{meng2025transmla,
+  title={{TransMLA}: Multi-Head Latent Attention Is All You Need},
+  author={Meng, Fanxu and Tang, Pingzhi and Tang, Xiaojuan and Yao, Zengwei and Sun, Xing and Zhang, Muhan},
+  journal={arXiv preprint arXiv:2502.07864},
+  year={2025},
+  url={https://arxiv.org/abs/2502.07864}
+}
+
+@inproceedings{jafari2024mambalrp,
+  title={{MambaLRP}: Explaining Selective State Space Sequence Models},
+  author={Jafari, Farnoush Rezaei and Montavon, Gr{\'e}goire and M{\"u}ller, Klaus-Robert and Eberle, Oliver},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2024}
+}
+
+@article{paulo2025transcoders,
+  title={Transcoders Beat Sparse Autoencoders for Interpretability},
+  author={Paulo, Gon{\c{c}}alo and Shabalin, Stepan and Belrose, Nora},
+  journal={arXiv preprint arXiv:2501.18823},
+  year={2025},
+  url={https://arxiv.org/abs/2501.18823}
+}
+
+% ------------------------------------------------------------------------------
+% 4. Matrix Optimization: Muon Family & Hyperparameter Transfer
+% ------------------------------------------------------------------------------
+
+@misc{jordan2024muon,
+  title={Muon: An optimizer for hidden layers in neural networks},
+  author={Jordan, Keller and Jin, Yuchen and Boza, Vlado and You, Jiacheng and Cesista, Franz and Newhouse, Laker and Bernstein, Jeremy},
+  year={2024},
+  howpublished={\url{https://kellerjordan.github.io/posts/muon/}}
+}
+
+@article{liu2025muon,
+  title={Muon is Scalable for {LLM} Training},
+  author={Liu, Jingyuan and Su, Jianlin and Yao, Xingcheng and Jiang, Zhejun and Lai, Guokun and Du, Yulun and Qin, Yidao and Xu, Weixin and Lu, Enzhe and Yan, Junjie and Chen, Yanru and Zheng, Huabin and Liu, Yibo and Liu, Shaowei and Yin, Bohong and He, Weiran and Zhu, Han and Wang, Yuzhi and Wang, Jianzhou and Dong, Mengnan and Zhang, Zheng and Kang, Yongsheng and Zhang, Hao and Xu, Xinran and Zhang, Yutao and Wu, Yuxin and Zhou, Xinyu and Yang, Zhilin},
+  journal={arXiv preprint arXiv:2502.16982},
+  year={2025},
+  url={https://arxiv.org/abs/2502.16982}
+}
+
+@article{page2025muonall,
+  title={{MuonAll}: Muon Variant for Efficient Finetuning of Large Language Models},
+  author={Page, J. and others},
+  journal={arXiv preprint arXiv:2511.06086},
+  year={2025},
+  url={https://arxiv.org/abs/2511.06086}
+}
+
+@article{du2026newtonmuon,
+  title={The {Newton-Muon} Optimizer},
+  author={Du, Q. and Su, Weijie J.},
+  journal={arXiv preprint arXiv:2604.01472},
+  year={2026},
+  url={https://arxiv.org/abs/2604.01472}
+}
+
+@misc{dao2026gramns,
+  title={Gram {Newton-Schulz}: A Fast, Hardware-Aware {Newton-Schulz} Algorithm for Muon},
+  author={Dao, Tri},
+  year={2026},
+  howpublished={\url{https://tridao.me/blog/2026/gram-newton-schulz/}}
+}
+
+@article{yang2022mup,
+  title={Tensor Programs {V}: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer},
+  author={Yang, Greg and Hu, Edward J. and Babuschkin, Igor and Sidor, Szymon and Liu, Xiaodong and Farhi, David and Ryder, Nick and Pachocki, Jakub and Chen, Weizhu and Gao, Jianfeng},
+  journal={arXiv preprint arXiv:2203.03466},
+  year={2022},
+  url={https://arxiv.org/abs/2203.03466}
+}
+
+% ------------------------------------------------------------------------------
+% 5. Linguistic Evaluation (BLiMP), Toki Pona, Conlangs & Low-Resource Adaptation
+% ------------------------------------------------------------------------------
+
+@book{lang2014toki,
+  title={Toki Pona: The Language of Good},
+  author={Lang, Sonja},
+  year={2014},
+  publisher={Tawhid}
+}
+
+@article{warstadt2020blimp,
+  title={{BLiMP}: The Benchmark of Linguistic Minimal Pairs for English},
+  author={Warstadt, Alex and Parrish, Alicia and Liu, Haokun and Mohananey, Anhad and Peng, Wei and Wang, Sheng-Fu and Bowman, Samuel R.},
+  journal={Transactions of the Association for Computational Linguistics (TACL)},
+  volume={8},
+  pages={377--392},
+  year={2020},
+  eprint={1912.00582},
+  archivePrefix={arXiv},
+  url={https://aclanthology.org/2020.tacl-1.25/}
+}
+
+@article{eldan2023tinystories,
+  title={{TinyStories}: How Small Can Language Models Be and Still Speak Coherent English?},
+  author={Eldan, Ronen and Li, Yuanzhi},
+  journal={arXiv preprint arXiv:2305.07759},
+  year={2023},
+  url={https://arxiv.org/abs/2305.07759}
+}
+
+@inproceedings{alper2026conlangcrafter,
+  title={{ConlangCrafter}: Constructing Languages with a Multi-Hop {LLM} Pipeline},
+  author={Alper, Morris and Yanuka, Moran and Giryes, Raja and Begu{\v{s}}, Ga{\v{s}}per},
+  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year={2026},
+  url={https://aclanthology.org/2026.acl-long.422/}
+}
+
+@article{wang2025aicentric,
+  title={Building a Unified {AI}-Centric Language System: Analysis, Framework and Future Work},
+  author={Wang, Edward Hong and Wen, Cynthia Xin},
+  journal={arXiv preprint arXiv:2502.04488},
+  year={2025},
+  url={https://arxiv.org/abs/2502.04488}
+}
+
+@inproceedings{imani2023glot500,
+  title={{Glot500}: Scaling Multilingual Corpora and Language Models to 500 Languages},
+  author={Imani, Ayyoob and Lin, Peiqin and Kargaran, Amir Hossein and Severini, Silvia and Jalili Sabet, Masoud and Kassner, Nora and Ma, Chunlan and Schmid, Helmut and Martins, Andr{\'e} F. T. and Yvon, Fran{\c{c}}ois and Sch{\"u}tze, Hinrich},
+  booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year={2023},
+  url={https://aclanthology.org/2023.acl-long.61/}
+}
+
+@article{parmar2024reuse,
+  title={Reuse, Don't Retrain: A Recipe for Continued Pretraining of Language Models},
+  author={Parmar, Jupinder and Satheesh, Sanjeev and Patwary, Mostofa and Shoeybi, Mohammad and Catanzaro, Bryan},
+  journal={arXiv preprint arXiv:2407.07263},
+  year={2024},
+  url={https://arxiv.org/abs/2407.07263}
+}
+
+@article{xie2023efficient,
+  title={Efficient Continual Pre-training for Building Domain Specific Large Language Models},
+  author={Xie, Yong and Aggarwal, Karan and Ahmad, Aitzaz},
+  journal={arXiv preprint arXiv:2311.08545},
+  year={2023},
+  url={https://arxiv.org/abs/2311.08545}
+}
+
+@article{faroz2025domain,
+  title={Domain-Adaptive Continued Pre-Training of Small Language Models},
+  author={Faroz, Salman},
+  journal={arXiv preprint arXiv:2504.09687},
+  year={2025},
+  url={https://arxiv.org/abs/2504.09687}
+}
+
+@article{touchent2026clmdetour,
+  title={A Causal Language Modeling Detour Improves Encoder Continued Pretraining},
+  author={Touchent, Rian and others},
+  journal={arXiv preprint arXiv:2605.12438},
+  year={2026},
+  url={https://arxiv.org/abs/2605.12438}
+}
+
+% ------------------------------------------------------------------------------
+% 6. Adjacent Frontier (2025-2026): Test-Time Scaling, NCM & RL Scaling
+% ------------------------------------------------------------------------------
+
+@inproceedings{snell2025testtime,
+  title={Scaling {LLM} Test-Time Compute Optimally Can be More Effective than Scaling Model Parameters},
+  author={Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2025},
+  eprint={2408.03314},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2408.03314}
+}
+
+@inproceedings{bi2025forest,
+  title={Forest-of-Thought: Scaling Test-Time Compute for Enhancing {LLM} Reasoning},
+  author={Bi, Zhenni and Han, Kai and Liu, Chuanjian and Tang, Yehui and Wang, Yunhe},
+  booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML), PMLR},
+  volume={267},
+  year={2025},
+  url={https://proceedings.mlr.press/v267/bi25a.html}
+}
+
+@article{hariri2026testtime,
+  title={Test-Time Scaling in Reasoning {LLMs}: Inference Regimes, Evaluation, and Reproducibility},
+  author={Hariri, Mohsen and Chen, Weicong and Shahini, Nahal and others},
+  journal={arXiv preprint arXiv:2608.04001},
+  year={2026},
+  url={https://arxiv.org/abs/2608.04001}
+}
+
+@article{jeong2026specscale,
+  title={Taming Speculative Search for Test-Time Scaling in {LLM} Serving},
+  author={Jeong, Jinwoo and Choi, Woohyung and Jeon, Myeongjae and Ahn, Jeongseob},
+  journal={arXiv preprint arXiv:2609.39334},
+  year={2026},
+  url={https://arxiv.org/abs/2609.39334}
+}
+
+@article{kumbong2026ncm,
+  title={Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation},
+  author={Kumbong, Hermann and Khare, Ishan S. and Mlauzi, Iddah and Woen, Andrew and Ding, Charles and Buchanan, E. Kelly and Arora, Simran and Mirhoseini, Azalia and R{\'e}, Christopher},
+  journal={arXiv preprint arXiv:2610.14162},
+  year={2026},
+  url={https://arxiv.org/abs/2610.14162}
+}
