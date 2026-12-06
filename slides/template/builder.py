@@ -533,8 +533,11 @@ class FISPresentation:
         notes: Optional[str] = None,
     ):
         """Vloží velký obrázek nebo graf na střed snímku s volitelným popiskem."""
-        slide = self.prs.slides.add_slide(self.layout_title_only)
+        slide = self.prs.slides.add_slide(self.layout_title_and_content)
         content_top_in = self._set_slide_title(slide, title)
+        for ph in list(slide.placeholders):
+            if ph.placeholder_format.idx == 1:
+                ph._element.getparent().remove(ph._element)
 
         # Využitelná plocha: šířka ~11.5", výška dle počtu řádků nadpisu
         left = Inches(0.92)
@@ -575,8 +578,11 @@ class FISPresentation:
         notes: Optional[str] = None,
     ):
         """Vloží tabulku s daty a hlavičkou."""
-        slide = self.prs.slides.add_slide(self.layout_title_only)
+        slide = self.prs.slides.add_slide(self.layout_title_and_content)
         content_top_in = self._set_slide_title(slide, title)
+        for ph in list(slide.placeholders):
+            if ph.placeholder_format.idx == 1:
+                ph._element.getparent().remove(ph._element)
 
         num_rows = len(rows) + 1
         num_cols = len(headers)
