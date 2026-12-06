@@ -49,7 +49,7 @@ Podle zadání diplomové práce na Katedře statistiky a pravděpodobnosti FIS 
 - **Model 4: Zobecněný lineární model pro gramatiku (GLMM):**
   Logistická regrese $\text{logit}(P(Y=1)) \sim \text{Tokenizace} + \ln(N) + \text{Pravidlo} + u_{\text{seed}}$ nad 5 811 položkami testu. Odhaduje poměry šancí (OR) a hierarchii obtížnosti gramatických jevů.
 - **Automatizovaná statistická pipeline:**
-  `experiments/scripts/analyze_results.py` (CLI příkaz `slm-analyze`) vyhodnocuje všechny 4 statistické modely (`statsmodels`, `scipy`) a generuje grafy i reporty. Plán pro doplňkovou neparametrickou analýzu v R (`4ST508`) je v [`docs/metodika/neparametricke_metody_4ST508.md`](docs/metodika/neparametricke_metody_4ST508.md).
+  `experiments/scripts/analyze_results.py` (CLI příkaz `slm-analyze`) vyhodnocuje statistické modely (`statsmodels`, `scipy`) a generuje grafy i reporty. Závazný aktualizovaný plán metodiky (včetně přenosu čistě Python neparametrických metod ze semestrálky `4ST508`) je v [`docs/zadani/specifikace_diplomove_prace.md`](docs/zadani/specifikace_diplomove_prace.md) a [`docs/metodika/neparametricke_metody_4ST508.md`](docs/metodika/neparametricke_metody_4ST508.md).
 
 ---
 
@@ -61,15 +61,14 @@ DP_SLM/
 ├── README.md                   # Kompletní průvodce a dokumentace projektu
 ├── pyproject.toml              # Moderní Python build & package definice
 │
-├── docs/                       # Interní dokumentace projektu (zadání, varianty DP, metodika, prezentace)
-│   ├── zadani/                 # Schválené zadání InSIS, akademická a manažerská specifikace 3 variant
-│   ├── metodika/               # Škálovací zákony, gramatika toki pona, oponentní kritika, Mamba-3, 4ST508
-│   └── prezentace/             # Poznámky řečníka a struktura seminárních prezentací
+├── docs/                       # Interní dokumentace projektu (závazná specifikace, audit, metodika)
+│   ├── zadani/                 # Závazná specifikace DP (Varianta 2: Transformer vs. Mamba-3) a zadání InSIS
+│   └── metodika/               # Audit 2026, implementace Mamba-3, gramatika toki pona, přenos 4ST508, workflow
 │
-├── sources/                    # Ověřené externí akademické zdroje (výtažky, audit pravosti, BibTeX)
-│   ├── audit_pravosti_zdroju.md# Ověření zdrojů z NotebookLM, faktické korekce a vyřazené SEO/CAPTCHA položky
-│   ├── references.bib          # 43 ověřených primárních BibTeX referencí pro citování v thesis/
-│   └── extracts/               # Tematické výtažky (škálování, tokenizace, Mamba-3/MLA, Muon, BLiMP, kontext)
+├── sources/                    # Ověřené externí akademické zdroje (výtažky, BibTeX, audit pravosti)
+│   ├── audit_pravosti_zdroju.md# Historický audit pravosti zdrojů z NotebookLM
+│   ├── references.bib          # 74 ověřených primárních BibTeX referencí pro citování v thesis/
+│   └── extracts/               # 4 tematické výtažky (škálování, tokenizace, Mamba-3 vs. Transformer, BLiMP/Toki Pona)
 │
 ├── slides/                     # Seminární prezentace (YAML + generátor v šabloně FIS VŠE)
 │

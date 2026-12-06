@@ -1,7 +1,8 @@
-# Oponentní kritika původního návrhu a metodická rizika
+# Oponentní kritika původního návrhu a metodická rizika (Historický záznam)
 
-> **Zdroj:** Export z NotebookLM (`Notes/Odpověd na abstrakt toki pona hybridů.html`), doplněný o **ověřovací erratum** z prosince 2026.  
-> Tento dokument zachycuje tvrdou oponentskou kontrolu raného návrhu (Toki Pona + Mamba-3 + MLA + BPE $V=1024$ + 3 seedy v LMEM). Většina oprávněných výtek již byla zapracována do finální specifikace [`varianty_diplomove_prace_akademicke.md`](../zadani/varianty_diplomove_prace_akademicke.md).
+> [!NOTE]
+> **HISTORICKÝ ZÁZNAM (vyřešeno):** Tento dokument archivuje ranou oponentní kontrolu původního návrhu (včetně důležitého faktického errata potvrzujícího existenci **Mamba-3**, `arXiv:2603.15569`, a orientačního odhadu GPU hodin).  
+> Pro aktuální závaznou specifikaci a hloubkový audit 2026 použijte [`specifikace_diplomove_prace.md`](../zadani/specifikace_diplomove_prace.md) a [`audit_varianta2_sota_2026.md`](audit_varianta2_sota_2026.md).
 
 ---
 
@@ -45,7 +46,7 @@
 * Článek **Mamba-3: Improved Sequence Modeling using State Space Principles** (Aakash Lahoti, Kevin Y. Li, Berlin Chen, Caitlin Wang, Aviv Bick, J. Zico Kolter, Tri Dao, Albert Gu) byl oficiálně publikován **16. března 2026** na arXiv jako **[`arXiv:2603.15569`](https://arxiv.org/abs/2603.15569)**.
 * Obsahuje přesně tyto tři principy: (1) expresivnější rekurzi ze stavové diskretizace (lichoběžníkové pravidlo), (2) komplexní aktualizaci stavu (datově závislé fázové rotace) a (3) MIMO formulaci.
 * Oficiální implementace je přímo v repozitáři **`state-spaces/mamba`** (`modules/mamba3.py`, exportováno jako `from mamba_ssm import Mamba3`).
-* **Co z původní technické opatrnosti přesto platí:** Kompilace CUDA/Triton kernelů `mamba-ssm` vyžaduje Linux + NVIDIA GPU (`bfloat16`), na Windows či AMD ROCm může být problematická (viz [`mamba3_implementace_a_hybridy.md`](mamba3_implementace_a_hybridy.md)). Z tohoto důvodu zůstává platné doporučení mít záložní čistou PyTorch referenční implementaci nebo ověřit prostředí na klastru v pilotní fázi.
+* **Co z původní technické opatrnosti přesto platí:** Kompilace CUDA/Triton kernelů `mamba-ssm` vyžaduje Linux + NVIDIA GPU (`bfloat16`), na Windows či AMD ROCm může být problematická (viz [`mamba3_implementace.md`](mamba3_implementace.md)). Z tohoto důvodu zůstává platné doporučení mít záložní čistou PyTorch referenční implementaci nebo ověřit prostředí na klastru v pilotní fázi.
 
 ---
 

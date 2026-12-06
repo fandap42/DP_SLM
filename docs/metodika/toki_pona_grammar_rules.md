@@ -25,3 +25,9 @@ Jazyk je přísně izolační se slovosledem SVO:
 ## 4. Kontextová spojka `la`
 - Kontextový člen, podmínka nebo časové určení se odděluje spojkou `la`:
   - `tenpo ni la mi toki.` (Nyní mluvím.)
+
+---
+
+## 5. Metodická pravidla pro skórování párů (po auditu 12/2026)
+- **Prevence délkového zkreslení:** Páry v toki pona se často liší o jedno slovo/částici (`li`, `e`, `pi`). Nesmí se používat surový součet $\log P(S)$ – skóre se normalizuje na znak $\Delta_{\text{char}} = \frac{\log P(S^+)}{|S^+|_c} - \frac{\log P(S^-)}{|S^-|_c}$ (příp. kontrolní $\Delta\text{SLOR}$, *Lau et al., 2017*).
+- **Prevence stropového efektu:** Stávající jednoduché páry vedou u `WORD` modelů k 98–99,6 % binární přesnosti. Proto je hlavní odezvou **spojitý rozdíl $\Delta_{\text{char}}$** a sadu je nutné rozšířit o délkově vyrovnané a těžší konstrukce (vnořené `pi`, delší vzdálenost podmětu a `li`, kontextová disambiguace slovních druhů) s ověřením zkušeným mluvčím.

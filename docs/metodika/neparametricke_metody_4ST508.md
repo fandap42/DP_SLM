@@ -1,45 +1,32 @@
-# Neparametrické metody a analýza přežívání (propojení s 4ST508)
+# Přenos nálezů ze semestrální práce 4ST508 (`neparametricke_metody`) do `DP_SLM`
 
-> **Zdroj:** Export z NotebookLM (`Sources/Semestrální práce 4ST508 pro diplomku.html`, 29. 11. 2026) + **aktualizace po dokončení a auditu semestrální práce** (`fandap42/neparametricke_metody`, 12/2026).  
-> **Předmět:** 4ST508 – Neparametrické metody a analýzy přežívání (KSTP FIS VŠE, doc. RNDr. Ivana Malá, CSc. & Mgr. Ing. MUDr. Lubomír Štěpánek, Ph.D., ZS 2026/2027).
-
-> [!IMPORTANT]
-> **Aktuální stav (prosinec 2026):** Semestrální práce byla realizována **čistě v Pythonu** v samostatném repozitáři `fandap42/neparametricke_metody` (36 běhů faktorového pokusu + 9 běhů 45epochových U-křivek na toki pona). Celý forenzní audit jejích výsledků a přesný seznam metod + kódu přenášených do diplomky je shrnut v sekci 5 dokumentu [`audit_varianta2_sota_2026.md`](audit_varianta2_sota_2026.md).
->
-> **Co z 4ST508 přebíráme do diplomky `DP_SLM` (čistý Python):** kvantilovou regresi a analýzu chvostu ($Q_{0.90}, Q_{0.95}$) s klastrovým bootstrapem, dvoucestný blokový bootstrap (dokumenty × běhy), párový Wilcoxonův test + Hodges–Lehmann jako citlivostní kontrolu, robustní M-regresi s klastrovými SE, kubický vyhlazovací splin pro lokalizaci $R_{\text{crit}}$ a analýzu přežití (`lifelines`).  
-> **Co zůstává výhradně v semestrálce 4ST508:** ověřování axiomů jader/KDE, DKW vs. Čebyšev/Markov, 1D GMM dekompozice, samostatná MC simulace síly a srovnávání 3 vyhlazovačů U-křivky.
-
-Původní pracovní poznámka z NotebookLM níže mapovala předběžné nápady pro R:
+> **Stav:** Aktuální souhrn propojení mezi dokončenou semestrální prací (`fandap42/neparametricke_metody`, 4ST508) a diplomovou prací `DP_SLM`.  
+> **Podrobný audit:** Viz sekce 5 v [`audit_varianta2_sota_2026.md`](audit_varianta2_sota_2026.md) a `docs/audit_nalezy.md` v repozitáři `neparametricke_metody`.
 
 ---
 
-## 1. Přímé mapování metod 4ST508 na experiment `DP_SLM`
+## 1. Klíčová empirická zjištění z pilotu 4ST508 (36 + 9 běhů na toki pona)
 
-### A. Neparametrické testy hypotéz (srovnání tokenizérů a architektur)
-* **Test normality (`shapiro.test`):** Ověření, že testovací BPC po jednotlivých větách (nebo rezidua přes seedy) nemají normální rozdělení → formální motivace pro neparametrické metody.
-* **Friedmanův test (`friedman.test`):** Bloková neparametrická alternativa ANOVA pro porovnání 3 tokenizérů (`CHAR` vs. `BPE` vs. `WORD`) nebo 3 architektur (`Transformer` vs. `Mamba-3` vs. `Hybrid`), kde **každá testovací věta představuje jeden blok** (závislá pozorování na totožném testovacím korpusu).
-* **Wilcoxonův párový test (`wilcox.test(..., paired = TRUE)`):** Post-hoc párové porovnání dvou nejlepších konfigurací na shodných testovacích větách (s korekcí pro vícenásobné testování, např. Holm/Bonferroni); případně **Mannův–Whitneyův test** pro nezávislé běhy přes náhodné seedy.
-* **Exaktní binomický / znaménkový test (`binom.test`):** Přirozené testování pro binární (0/1) výsledek gramatických minimálních párů **BLiMP-Toki Pona** – ověření, zda model statisticky významně překonává náhodný tip ($H_0: p = 0{,}5$), a párové srovnání úspěšnosti dvou modelů (resp. McNemarův test).
-
-### B. Nelineární regrese (`nls`), delta metoda a neparametrický bootstrap
-* Na empirický škálovací zákon $\text{BPC}(N, D) = E + A/N^\alpha + B/D^\beta$ (příp. verzi s $D_{\text{eff}}$) aplikovat v R:
-  1. **Nelineární nejmenší čtverce (`nls`)** + kovarianční matice parametrů (`vcov`) + **95% konfidenční intervaly z delta metody**.
-  2. **Neparametrický párový bootstrap** (např. 1 000 iterací s ošetřením nekonvergence přes `tryCatch`) pro robustní odhad rozdělení a konfidenčních intervalů škálovacích exponentů $\alpha, \beta$ bez předpokladu normality chyb.
-
-### C. Odhady distribuční funkce a hustoty (EDF + DKW pásy, KDE, normální směsi)
-* **Empirická distribuční funkce (EDF) + 95% Dvoretzky–Kiefer–Wolfowitzovy (DKW) pásy spolehlivosti:** Distribution-free srovnání kumulativního rozdělení větného BPC mezi modely/tokenizéry a vizuální průkaz stochastické dominance.
-* **Jádrový odhad hustoty (KDE) a konečné normální směsi (`mclust`):** Rozdělení chyby (BPC) po větách bývá **multimodální** (jednoduché krátké věty z Tatoeby vs. delší věty s částicemi *la*/*pi* či cizími jmény v out-of-domain datech). Dekompozice směsi odhalí podskupiny „snadných“ a „obtížných“ vět, které prostý průměrný BPC zakrývá.
-
-### D. Analýza přežívání (Survival Analysis) – čas do konvergence
-* Definice události (*event*): **počet trénovacích kroků (nebo zpracovaných znaků/tokenů) do dosažení cílového prahu** (např. $\text{BPC} < 1{,}20$ nebo $\text{BLiMP} \ge 90\,\%$).
-* **Pravostranné cenzorování:** Běhy, které prahu v rámci daného výpočetního rozpočtu nedosáhnou, jsou přirozeně pravostranně cenzorované.
-* **Metody:** **Kaplan–Meierovy křivky přežití** a **log-rank test** (případně Coxův model proporcionálních rizik) pro porovnání rychlosti konvergence mezi tokenizéry, architekturami nebo optimalizátory (**Muon vs. AdamW** – přímo navazuje na Variantu 3 v [`varianty_diplomove_prace_akademicke.md`](../zadani/varianty_diplomove_prace_akademicke.md)!).
+1. **Silná pravostranná šikmost dokumentového BPB (`skew ~ 2.6`, `kurt ~ 10.5`, rozdíly `kurt > 50`):** `WORD` vyhrává v průměru i mediánu, ale má **nejhorší 95. percentil (`2.094` vs. `2.045` CHAR)**. Pro srovnání Transformer vs. Mamba-3 je proto důležité hodnotit nejen průměr, ale i pravý chvost ($Q_{0.90}, Q_{0.95}$).
+2. **`4.29×` podhodnocení SE bez blokového bootstrapu a `2–2.7×` dominance variability seedů:** Naivní i.i.d. směrodatné chyby při opakovaném hodnocení stejných dokumentů silně podhodnocují nejistotu; u $R_{\text{crit}}$ navíc trénovací rozptyl 3 seedů převyšuje evaluační nejistotu 600 dokumentů. V diplomce proto používáme **dvoucestný bootstrap (dokumenty/položky × běhy)** a cílíme na **5 seedů**.
+3. **Ostrá U-křivka přeučení na toki pona:** Na všech 9/9 bězích nastal jednoznačný zlom (`WORD`/`BPE` kolem ep. 8, `CHAR` kolem ep. 10 a pomalejší memorizace).
+4. **Silná interakce `tokenizace × měřítko`:** Výhoda `WORD` nad `CHAR` klesla **5×** mezi `micro/25 %` a `mini/100 %`, což potvrzuje nutnost interakčních modelů (H1, H2).
 
 ---
 
-## 2. Doporučené datové exporty z pipeline `DP_SLM` pro R
+## 2. Co převzít do `DP_SLM` (100 % čistý Python, bez R)
 
-Aby bylo možné všechny výše uvedené analýzy přímo reprodukovat v R, je vhodné vedle souhrnných metrik ukládat tři čisté CSV tabulky:
-1. `sentence_bpc.csv` – hodnota BPC pro každou testovací větu, doménu a konfiguraci modelu (vstup pro Shapiro–Wilk, Friedman, Wilcoxon, EDF/DKW, KDE a `mclust`).
-2. `blimp_results.csv` – binární výsledek `0/1` pro každý minimální pár a pravidlo (již částečně existuje jako `results/metrics/grammar_item_eval.csv`).
-3. `runs_summary.csv` & `training_trajectories.csv` – souhrnné metriky pro `nls` + bootstrap a trajektorie po krocích pro výpočet času do prahu (Kaplan–Meier / log-rank).
+### Neparametrické metody zařazené do diplomky
+* **Dvoucestný blokový bootstrap** (`SciPy`/NumPy) – nahrazuje naivní parametrické CI u H2 a H3.
+* **Kvantilová regrese** (`statsmodels.QuantReg` + klastrový bootstrap SE) a $Q_{0.90}, Q_{0.95}$ – rozšíření H1/H2 pro chování v chvostu.
+* **Párový Wilcoxonův test + Hodges–Lehmann + $r_{\text{rb}}$** (`SciPy`) – citlivostní kontrola primárních kontrastů Transformer vs. Mamba-3.
+* **Robustní M-regrese** (Huber/Tukey s klastrovým bootstrapem SE) – kontrola odolnosti vůči 3–5 % odlehlých dokumentů.
+* **Kubický vyhlazovací splin** (`SciPy`) – čisté určení bodu přeučení $\hat{R}_{\text{crit}}$ pro následnou **analýzu přežití** (`lifelines`).
+
+### Nepřenášet do diplomky (patří jen do 4ST508)
+* Ověřování axiomů jader / srovnávání 4 jader KDE, DKW vs. Čebyšev / Markov / Bernoulli factory, 1D GMM dekompozice domén, samostatná MC simulace síly a srovnání 3 vyhlazovačů U-křivky (`KernelReg`, lineárně interpolovaný LOWESS).
+
+### Technické prvky kódu k převzetí z `neparametricke_metody/src/experiment/`
+* **Bezztrátová tokenizace s 0 % OOV + `verify_roundtrip`** (opravit „separate-space tax“ přilepením úvodní mezery styl GPT-2 `Ġ` a logovat byte-fallback rate).
+* **Group-aware split po `source_id` + leakage asserty** (náhrada za současný `DP_SLM/src/data/downloader.py`).
+* **Nulová truncace, moderní Transformer (RoPE, SwiGLU, svázané embeddingy, oddělený weight decay, `bf16` trénink, `fp32` evaluace)** + `drop_last=True` a reportování jak micro (korpusového), tak macro (dokumentového) BPB.

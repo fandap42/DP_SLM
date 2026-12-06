@@ -1,34 +1,25 @@
 # Dokumentace projektu (`docs/`)
 
-Tato složka obsahuje **interní podklady, návrhy, metodické poznámky a rozhodnutí** k diplomové práci *Small Language Models (SLM) na malých datech: statistická analýza výkonu a škálování* (Katedra statistiky a pravděpodobnosti, FIS VŠE v Praze).
+Tato složka obsahuje **aktuální závaznou specifikaci, vědecký audit, metodické pokyny a kanonický záznam zadání** k diplomové práci *Small Language Models (SLM) na malých datech: statistická analýza výkonu a škálování* (KSTP FIS VŠE v Praze, psáno v **angličtině**, realizováno čistě v **Pythonu**).
 
-> Externí akademické zdroje, výtažky z vědeckých článků, ověřená bibliografie (`references.bib`) a audit pravosti zdrojů jsou odděleny ve složce [`sources/`](../sources/README.md).
+> **Pro agenty a spolupracovníky:** Začněte souborem [`zadani/specifikace_diplomove_prace.md`](zadani/specifikace_diplomove_prace.md) – jde o jediný závazný zdroj pravdy (*Single Source of Truth*) pro zvolenou **Variantu 2 (Transformer vs. Mamba-3)**. Externí literatura a BibTeX jsou v [`sources/`](../sources/README.md).
 
 ---
 
 ## Struktura složky `docs/`
 
-### 1. Zadání, varianty a abstrakty (`docs/zadani/`)
+### 1. Zadání a závazná specifikace (`docs/zadani/`)
 | Soubor | Popis | Stav |
 | :--- | :--- | :--- |
-| [`puvodni_zadani_insis.md`](zadani/puvodni_zadani_insis.md) | Doslovný záznam schváleného zadání v systému InSIS (KSTP FIS VŠE) | Kanonický podklad |
-| [`varianty_diplomove_prace_akademicke.md`](zadani/varianty_diplomove_prace_akademicke.md) | **Hlavní vědecká a technická specifikace** 3 variant diplomové práce (V1 Statistická hloubka, V2 Transformer vs. Mamba, V3 Muon vs. AdamW) včetně opravených metodických pravidel | **Aktuální referenční dokument** |
-| [`varianty_diplomove_prace_manazerske_shrnuti.md`](zadani/varianty_diplomove_prace_manazerske_shrnuti.md) | Srozumitelné manažerské shrnutí všech 3 variant a argumentace k obhajobě | Aktuální shrnutí |
-| [`evoluce_abstraktu_a_smeru.md`](zadani/evoluce_abstraktu_a_smeru.md) | Přehled historických návrhů abstraktů (CZ/EN, styl InSIS) a alternativních směrů z NotebookLM | Archiv návrhů |
+| [`specifikace_diplomove_prace.md`](zadani/specifikace_diplomove_prace.md) | **Jednotná závazná specifikace diplomové práce** (Transformer vs. Mamba-3 na toki pona, hypotézy H1–H3 + výzkumná otázka, 100 % čistý Python stack, pravidla férovosti, angličtina + LaTeX FIS VŠE) | **Aktuální závazný podklad** |
+| [`puvodni_zadani_insis.md`](zadani/puvodni_zadani_insis.md) | Doslovný záznam schváleného zadání v systému InSIS (KSTP FIS VŠE) | Kanonický historický podklad |
 
-### 2. Metodika, kritika a technické poznámky (`docs/metodika/`)
-| Soubor | Popis | Poznámka |
+### 2. Audit, metodika a technické podklady (`docs/metodika/`)
+| Soubor | Popis | Stav |
 | :--- | :--- | :--- |
-| [`scaling_laws_methodology.md`](metodika/scaling_laws_methodology.md) | Základní metodika škálovacích zákonů (Kaplan/Chinchilla) a normalizace na BPC | Kódu odpovídající základ |
-| [`toki_pona_grammar_rules.md`](metodika/toki_pona_grammar_rules.md) | Přehled syntaktických pravidel toki pona (*li*, *e*, *pi*, *la*) pro evaluační testy BLiMP | Podklad pro `src/evaluation/` |
-| [`metodicky_plan_notebooklm.md`](metodika/metodicky_plan_notebooklm.md) | Rozsáhlý pracovní metodický plán z NotebookLM (faktorový experiment, Muon, vlastní forky `mamba-ssm`, BLiMP, SLURM/HF) | Pracovní návrh (s poznámkami k aktualizacím ve `varianty_diplomove_prace_akademicke.md`) |
-| [`oponentni_kritika_a_rizika.md`](metodika/oponentni_kritika_a_rizika.md) | Přísná oponentní kritika návrhu (BPE slovník, MLA režie, `u_seed`, longitudinální epochy) **včetně faktické opravy k Mamba-3** | Důležitá kontrola rizik |
-| [`audit_varianta2_sota_2026.md`](metodika/audit_varianta2_sota_2026.md) | **Hloubkový vědecký a metodický audit Varianty 2 (12/2026):** stav vědění (2020–2026), 6 kritických pastí (toki pona rámování, Muennighoff vs. U-křivka, iso-FLOP, čistý Python bez R, strop/délkové zkreslení BLiMP) a plán oprav | **Aktuální audit** |
-| [`mamba3_implementace_a_hybridy.md`](metodika/mamba3_implementace_a_hybridy.md) | Technické poznámky k `state-spaces/mamba` (`modules/mamba3.py`, `bfloat16`, mikro-škála vs. 500M–2.8B hybrid s MLA) | Implementační reference |
-| [`neparametricke_metody_4ST508.md`](metodika/neparametricke_metody_4ST508.md) | Propojení s předmětem 4ST508 (Friedman, Wilcoxon, exaktní binomický test, bootstrap vs. delta metoda, EDF/DKW, KDE/směsi, Kaplan–Meier) | Statistický doplněk / semestrální práce |
-| [`overovani_teorie_a_infrastruktura.md`](metodika/overovani_teorie_a_infrastruktura.md) | Praktická rozhodnutí: ověřování matematických odvození (SymPy/NumPy vs. Lean 4) a rozdělení GitHub vs. Hugging Face | Workflow & infrastruktura |
-
-### 3. Prezentace (`docs/prezentace/`)
-| Soubor | Popis |
-| :--- | :--- |
-| [`prvni_prezentace_napadu_poznamky.md`](prezentace/prvni_prezentace_napadu_poznamky.md) | Struktura slajdů a poznámky řečníka pro seminární prezentaci tématu (doplňuje `slides/pavlik_seminar_uvod_tema.yaml`) |
+| [`audit_varianta2_sota_2026.md`](metodika/audit_varianta2_sota_2026.md) | **Hloubkový vědecký a metodický audit (12/2026):** stav vědění (2020–2026), 6 odhalených metodických pastí, opravy pro čistý Python, pilotní nálezy z 4ST508 a akční plán oprav kódu | **Aktuální audit** |
+| [`mamba3_implementace.md`](metodika/mamba3_implementace.md) | Technická reference `state-spaces/mamba` (`Mamba3`, `bfloat16`, párování $N_{\text{non-emb}}$, mikro-škála) | Aktuální implementace |
+| [`toki_pona_grammar_rules.md`](metodika/toki_pona_grammar_rules.md) | Pravidla syntaxe toki pona (*li*, *e*, *pi*, *la*) a pravidla pro délkově normalizované skórování $\Delta_{\text{char}}$ v `src/evaluation/` | Aktuální reference |
+| [`neparametricke_metody_4ST508.md`](metodika/neparametricke_metody_4ST508.md) | Přenos empirických nálezů, neparametrických metod (kvantilová regrese, dvoucestný bootstrap, Wilcoxon, splin) a čistšího kódu ze semestrálky `neparametricke_metody` | Aktuální shrnutí |
+| [`overovani_teorie_a_infrastruktura.md`](metodika/overovani_teorie_a_infrastruktura.md) | Workflow ověřování odvození (`SymPy`/`NumPy`) a rozdělení GitHub vs. Hugging Face | Aktuální workflow |
+| [`oponentni_kritika_a_rizika.md`](metodika/oponentni_kritika_a_rizika.md) | Raná oponentní kritika, faktické erratum k Mamba-3 (`arXiv:2603.15569`) a odhad GPU hodin na L4 | Historický záznam (vyřešeno) |
