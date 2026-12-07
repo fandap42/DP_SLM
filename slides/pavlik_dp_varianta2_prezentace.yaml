@@ -25,12 +25,12 @@ slides:
   # 2. Cíl práce a proč toki pona
   # ----------------------------------------------------------------------------
   - type: content
-    title: "Cíl práce a proč toki pona"
+    title: "Cíl práce"
     bullets:
       - "**Cíl práce:** Porovnat Transformer a\u00A0Mambu-3 při tréninku od nuly na malých datech napříč třemi typy dělení textu."
       - "**Problém běžných jazyků:** U\u00A0malého modelu zabere většinu parametrů samotný slovník, což zkresluje srovnání architektury."
-      - "**Proč toki pona:** Umělý jazyk má ~137\u00A0slov a\u00A0pravidelnou gramatiku – slouží jako kontrolovaný hraniční případ, kde většina kapacity jde do zpracování textu."
-      - "**Transformer vs. Mamba-3:** Transformer pracuje s\u00A0celou větou najednou, Mamba-3 ji zpracovává postupně přes paměť pevné velikosti."
+      - "**Toki pona:** Umělý jazyk má ~137\u00A0slov a\u00A0pravidelnou gramatiku – slouží jako kontrolovaný prostředí, kde většina kapacity jde do zpracování textu."
+      - "**Transformer vs. Mamba-3:** Transformer se dívá na celý text najednou, Mamba-3 ho čte postupně a kontext si průběžně ukládá."
     notes: |
       Hlavním cílem práce je porovnat Transformer a Mambu-3 při tréninku od nuly na malých datech napříč znaky, podslovy a celými slovy.
       U běžných jazyků zabere u malého modelu většinu parametrů samotný slovník s desítkami tisíc položek.
@@ -43,16 +43,16 @@ slides:
   - type: content
     title: "Hypotézy a výzkumná otázka"
     bullets:
-      - "**H1:** Rozdíl v\u00A0chybě na znak mezi Mambou-3 a\u00A0Transformerem se mění podle toho, zda text dělíme po znacích, podslovech nebo slovech."
-      - "**H2:** Rychlost zlepšování při zvětšování modelu nebo objemu dat se mezi architekturami liší."
-      - "**H3:** Náskok gramaticky správné věty nad chybnou se mezi architekturami liší podle typu pravidla."
-      - "**Výzkumná otázka:** Liší se průběh chyby a\u00A0bod přeučení, když modely čtou stejná data opakovaně?"
+      - "**H1:** Způsob dělení textu (char, BPE, word) ovlivňuje, která architektura má menší chybu."
+      - "**H2:** Transformer a\u00A0Mamba-3 mají rozdílnou rychlost škálování se zvětšující se velikostí modelu a\u00A0objemu dat."
+      - "**H3:** Schopnost odlišit správnou větu od chybné se mezi architekturami liší podle typu gramatického pravidla."
+      - "**Výzkumná otázka:** Jak se liší nástup přeučení obou architektur při opakovaném tréninku na stejných datech?"
     notes: |
       Práce stojí na třech testovatelných hypotézách a jedné výzkumné otázce.
-      V H1 testuji, zda se rozdíl obou architektur v chybě na jeden znak změní podle způsobu dělení textu.
-      V H2 ověřuji, zda se obě architektury zlepšují stejným tempem při zvětšování modelu a objemu dat.
-      V H3 měřím náskok správné věty nad chybnou a zjišťuji, zda se rozdíly architektur mění podle typu gramatického pravidla.
-      Jako otevřenou otázku sleduji průběh chyby a bod přeučení při opakovaném tréninku na stejných datech.
+      V H1 testuji, zda způsob dělení textu po znacích, podslovech nebo slovech ovlivňuje, která architektura dosahuje menší chyby.
+      V H2 ověřuji, zda mají Transformer a Mamba-3 rozdílnou rychlost škálování se zvětšující se velikostí modelu a objemem dat.
+      V H3 porovnávám, jak se u obou architektur liší schopnost odlišit gramaticky správnou větu od chybné u různých typů pravidel.
+      Jako výzkumnou otázku sleduji, jak se liší nástup přeučení obou architektur při opakovaném tréninku na stejných datech.
 
   # ----------------------------------------------------------------------------
   # 4. Datové zdroje a návrh pokusu
@@ -68,10 +68,10 @@ slides:
       - "**Příprava dat:** Odstranění duplicit, oddělení překladů a\u00A0nové zdroje na\u00A0test."
     right_title: "Návrh pokusu"
     right_bullets:
-      - "Transformer a\u00A0Mamba-3 se stejným počtem parametrů mimo slovník."
-      - "3\u00A0dělení textu se stejným objemem znaků na\u00A0krok a\u00A0měřením výpočtu."
+      - "Transformer a\u00A0Mamba-3 se stejným počtem parametrů."
+      - "3\u00A0dělení textu, stejný počet znaků, měření výkonu modelu."
       - "Velikost 100\u00A0tis. až 10\u00A0mil. parametrů, různé objemy dat a\u00A0epochy."
-      - "3\u00A0až 5\u00A0opakování a\u00A0ladění rychlosti učení pro každou architekturu."
+      - "3\u00A0až 5\u00A0opakování, learning rate přizpůsobený architektuře."
     notes: |
       Korpus skládám ze čtyř veřejných zdrojů v toki pona – Tatoeba, Wikipesija, Lipu Sewi a Poki Lapo – a doplňuji ho sadou gramatických dvojic vět.
       Data zbavím duplicit, ve vyhodnocení oddělím původní texty od překladů a část zdrojů odložím stranou na test zobecnění.
@@ -88,7 +88,7 @@ slides:
       - [
           "H1: Architektura a\u00A0dělení textu",
           "Analýza rozptylu",
-          "Zda se rozdíl architektur v\u00A0chybě na\u00A0znak mění mezi znaky, podslovy a\u00A0slovy",
+          "Zda se rozdíl architektur v\u00A0chybě na\u00A0znak mění mezi char, BPE a\u00A0word",
         ]
       - [
           "H2: Rychlost zlepšování",
@@ -119,10 +119,10 @@ slides:
     title: "Jazyk, sazba a nástroje"
     bullets:
       - "**Jazyk práce:** Angličtina."
-      - "**Sazba textu:** LaTeX ve fakultní šabloně FIS VŠE, citace přes BibLaTeX."
-      - "**Trénink modelů:** Python a\u00A0PyTorch na GPU klastru."
-      - "**Statistická analýza a\u00A0grafy:** Python."
-      - "**Správa projektu:** Verzování kódu i\u00A0textu práce na GitHubu."
+      - "**Sazba textu:** LaTeX, citace přes BibLaTeX a JabRef/Zotero."
+      - "**Trénink modelů:** Python a\u00A0PyTorch na GPU clusteru."
+      - "**Statistická analýza a\u00A0grafy:** Python, možná R."
+      - "**Správa projektu:** Verzování kódu i\u00A0textu na GitHubu."
     notes: |
       Na závěr formální a technické zázemí: diplomovou práci budu psát v angličtině a sázet v LaTeXu ve fakultní šabloně FIS VŠE se správou citací přes BibLaTeX.
       Trénink modelů i celou statistickou analýzu a grafy zpracovávám čistě v Pythonu pomocí PyTorche, statsmodels, SciPy, lifelines a matplotlib.
